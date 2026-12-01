@@ -33,12 +33,14 @@ public class AccountService
             throw DomainException.Validation("กรุณากรอกชื่อที่แสดง (ไม่เกิน 100 ตัวอักษร)");
         if (!email.Contains('@') || email.Length > 100)
             throw DomainException.Validation("รูปแบบอีเมลไม่ถูกต้อง");
+        if (!Enum.IsDefined(request.Role))
+            throw DomainException.Validation("ประเภทบัญชีไม่ถูกต้อง");
 
         // ---- กฎ: username ห้ามซ้ำ ----
         if (await db.Users.AnyAsync(u => u.Username == username))
             throw DomainException.Conflict($"Username '{username}' ถูกใช้แล้ว");
 
-        var user = new User(username, PasswordHasher.Hash(password), displayName, email, DateTime.Now);
+        var user = new User(username, PasswordHasher.Hash(password), displayName, email, (int)request.Role, DateTime.Now);
         db.Users.Add(user);
         await db.SaveChangesAsync();
 
@@ -65,5 +67,5 @@ public class AccountService
     }
 
     private static UserDto ToDto(User user) =>
-        new(user.Id, user.Username, user.DisplayName, user.Email);
+        new(user.Id, user.Username, user.DisplayName, user.Email, (UserRole)user.Role);
 }

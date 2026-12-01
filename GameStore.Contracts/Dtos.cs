@@ -13,21 +13,37 @@ namespace GameStore.Contracts;
 // =====================================================================
 
 // ---------- Users ----------
-public record RegisterRequest(string Username, string Password, string DisplayName, string Email);
+
+// ประเภทบัญชี (ตรงกับ column users.role ใน database)
+public enum UserRole
+{
+    Customer = 0,   // ลูกค้า: ซื้อเกม, Game List, คืนเงิน
+    Developer = 1,  // นักพัฒนาเกม: ทำได้ทุกอย่างแบบลูกค้า + สร้าง/แก้ไขเกมของตัวเอง + ใส่รูปปก
+}
+
+public record RegisterRequest(
+    string Username,
+    string Password,
+    string DisplayName,
+    string Email,
+    UserRole Role = UserRole.Customer);
 
 public record LoginRequest(string Username, string Password);
 
-public record UserDto(int Id, string Username, string DisplayName, string Email);
+public record UserDto(int Id, string Username, string DisplayName, string Email, UserRole Role);
 
 // ---------- Catalog (Games & Genres) ----------
 public record GenreDto(int Id, string Name);
 
+// ImageUpdatedAt = เวลาที่ upload รูปปกล่าสุด (null = ไม่มีรูป -> client วาดปกขึ้นมาเอง)
+// client ใช้ค่านี้เป็น key ของ cache: ถ้าเวลาเปลี่ยน แปลว่ารูปเปลี่ยน ต้องโหลดใหม่
 public record GameSummaryDto(
     int Id,
     string Title,
     string Developer,
     decimal Price,
-    List<string> Genres);
+    List<string> Genres,
+    DateTime? ImageUpdatedAt);
 
 public record GameDetailDto(
     int Id,
@@ -36,7 +52,33 @@ public record GameDetailDto(
     string Description,
     decimal Price,
     DateOnly ReleaseDate,
-    List<string> Genres);
+    List<string> Genres,
+    DateTime? ImageUpdatedAt);
+
+// ---------- Developer (นักพัฒนาเกมจัดการเกมของตัวเอง) ----------
+
+// ใช้ทั้งตอนสร้างเกมใหม่ (POST) และแก้ไขเกม (PUT)
+public record SaveGameRequest(
+    string Title,
+    string Description,
+    decimal Price,
+    DateOnly ReleaseDate,
+    bool IsActive,
+    List<int> GenreIds);
+
+public record DeveloperGameDto(
+    int Id,
+    string Title,
+    string Developer,
+    string Description,
+    decimal Price,
+    DateOnly ReleaseDate,
+    bool IsActive,
+    List<int> GenreIds,
+    List<string> Genres,
+    DateTime? ImageUpdatedAt,
+    int SoldCount,      // จำนวนที่ขายได้ (ไม่นับที่คืนเงินแล้ว)
+    decimal Revenue);   // รายได้รวม (ไม่นับที่คืนเงินแล้ว)
 
 // ---------- Cart ----------
 public record AddCartItemRequest(int GameId);

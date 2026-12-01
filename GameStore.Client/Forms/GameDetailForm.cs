@@ -51,12 +51,19 @@ namespace GameStore.Client.Forms
             lblPrice.Text = Theme.Money(game.Price);
             txtDescription.Text = game.Description;
             pnlCover.Invalidate();
+
+            // โหลดรูปปกที่นักพัฒนา upload ไว้ (ถ้ามี)
+            cover = await GameImageCache.GetAsync(game.Id, game.ImageUpdatedAt);
+            if (cover != null && !IsDisposed)
+                pnlCover.Invalidate();
         }
+
+        private Image? cover;
 
         private void pnlCover_Paint(object sender, PaintEventArgs e)
         {
             if (game != null)
-                CoverPainter.Paint(e.Graphics, pnlCover.ClientRectangle, game.Title, game.Genres);
+                CoverPainter.Paint(e.Graphics, pnlCover.ClientRectangle, game.Title, game.Genres, cover);
         }
 
         private void btnAddToCart_Click(object sender, EventArgs e)

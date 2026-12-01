@@ -1,0 +1,8 @@
+# ไฟล์ที่ไม่ต้องส่งเข้าไปตอน docker build (ทำให้ build เร็วขึ้น)
+**/bin/
+**/obj/
+**/.vs/
+.git/
+docs/
+GameStore.Client/
+GameStore.Tests/

@@ -34,8 +34,18 @@ public partial class Game
     [Column("is_active")]
     public bool IsActive { get; set; }
 
+    [Column("developer_user_id")]
+    public int? DeveloperUserId { get; set; }
+
     [InverseProperty("Game")]
     public virtual ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
+
+    [ForeignKey("DeveloperUserId")]
+    [InverseProperty("Games")]
+    public virtual User? DeveloperUser { get; set; }
+
+    [InverseProperty("Game")]
+    public virtual GameImage? GameImage { get; set; }
 
     [InverseProperty("Game")]
     public virtual ICollection<LibraryItem> LibraryItems { get; set; } = new List<LibraryItem>();

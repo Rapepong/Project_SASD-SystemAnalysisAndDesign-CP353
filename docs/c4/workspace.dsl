@@ -13,6 +13,7 @@ workspace "Online Game Store" "CP353 System Analysis and Design - โจทย�
 
     model {
         customer = person "Customer (ลูกค้า)" "ผู้ที่เลือกซื้อเกม เล่นเกมจาก Game List และขอคืนเงินได้"
+        developer = person "Developer (นักพัฒนาเกม)" "ลงขายเกมใหม่ ตั้งราคา ใส่รูปปก และดูยอดขาย (ทำได้ทุกอย่างแบบ Customer ด้วย)"
 
         bank = softwareSystem "Bank System (ธนาคาร)" "ระบบธนาคาร ตัดเงินและคืนเงิน (จำลอง ไม่ได้เชื่อมต่อธนาคารจริง)" "External"
 
@@ -28,6 +29,7 @@ workspace "Online Game Store" "CP353 System Analysis and Design - โจทย�
                     ordersController = component "OrdersController" "POST/GET /users/{id}/orders" "ASP.NET Controller"
                     libraryController = component "LibraryController" "GET /users/{id}/library, POST .../{gameId}:play" "ASP.NET Controller"
                     refundsController = component "RefundsController" "POST/GET /users/{id}/refunds" "ASP.NET Controller"
+                    developersController = component "DevelopersController" "GET/POST/PUT /developers/{id}/games, PUT/DELETE .../{gameId}/image" "ASP.NET Controller"
                 }
                 group "Domain Layer (Business Logic)" {
                     accountService = component "AccountService" "สมัครสมาชิก ตรวจ username ซ้ำ ตรวจรหัสผ่าน" "C# class"
@@ -38,6 +40,8 @@ workspace "Online Game Store" "CP353 System Analysis and Design - โจทย�
                     refundService = component "RefundService" "คืนเงินตามเงื่อนไข และนำเกมออกจาก Game List" "C# class"
                     refundPolicy = component "RefundPolicy" "กฎ: ภายใน 14 วัน และเล่นไม่ถึง 2 ชั่วโมง" "C# static class"
                     passwordHasher = component "PasswordHasher" "hash รหัสผ่านด้วย PBKDF2 + salt" "C# static class"
+                    developerGameService = component "DeveloperGameService" "สร้าง/แก้ไขเกมของนักพัฒนา และบันทึกรูปปกลง database (bytea)" "C# class"
+                    imageRules = component "ImageRules" "กฎรูปปก: PNG/JPEG เท่านั้น (ตรวจ magic bytes) ไม่เกิน 2 MB" "C# static class"
                 }
                 group "Data Access Layer" {
                     dbContext = component "GameStoreContext" "Data Mapper (ORM): แปลง object <-> table, LINQ -> SQL" "EF Core DbContext"
@@ -45,11 +49,16 @@ workspace "Online Game Store" "CP353 System Analysis and Design - โจทย�
                 }
             }
 
-            database = container "Database" "เก็บข้อมูล users, games, genres, cart, orders, Game List, refunds" "PostgreSQL 18" "Database"
+            database = container "Database" "เก็บข้อมูล users, games, genres, cart, orders, Game List, refunds และรูปปกเกม (bytea)" "PostgreSQL 18" "Database"
         }
 
         # ---------- ความสัมพันธ์ (อ่านเป็นประโยคตามทิศลูกศร) ----------
         customer -> client "ค้นหา ซื้อ เล่น และขอคืนเงินเกม โดยใช้"
+        developer -> client "สร้างเกม ตั้งราคา และใส่รูปปกเกม โดยใช้"
+        client -> developersController "จัดการเกมและ upload รูปปกโดยเรียก" "JSON/HTTP, multipart/form-data"
+        developersController -> developerGameService "ส่งงานต่อให้"
+        developerGameService -> imageRules "ตรวจรูปปกด้วย"
+        developerGameService -> dbContext "บันทึก games, game_images ผ่าน" "LINQ"
 
         client -> usersController "สมัคร/login โดยเรียก" "JSON/HTTP"
         client -> catalogController "ค้นหาเกมโดยเรียก" "JSON/HTTP"

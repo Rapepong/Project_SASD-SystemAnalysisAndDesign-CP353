@@ -1,0 +1,39 @@
+[
+  {
+    "Name": "API + Client",
+    "Projects": [
+      {
+        "Path": "GameStore.Api\\GameStore.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "GameStore.Client\\GameStore.Client.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "Client only (API in Docker)",
+    "Projects": [
+      {
+        "Path": "GameStore.Client\\GameStore.Client.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "API + Client (DB in Docker)",
+    "Projects": [
+      {
+        "Path": "GameStore.Api\\GameStore.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http-docker-db"
+      },
+      {
+        "Path": "GameStore.Client\\GameStore.Client.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

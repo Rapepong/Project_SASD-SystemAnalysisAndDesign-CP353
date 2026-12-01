@@ -8,13 +8,41 @@ namespace GameStore.DataAccess.Models;
 
 public partial class User
 {
-    public User(string username, string passwordHash, string displayName, string email, DateTime createdAt)
+    // role: 0 = Customer, 1 = Developer (ดู UserRole ใน GameStore.Contracts)
+    public User(string username, string passwordHash, string displayName, string email, int role, DateTime createdAt)
     {
         Username = username;
         PasswordHash = passwordHash;
         DisplayName = displayName;
         Email = email;
+        Role = role;
         CreatedAt = createdAt;
+    }
+}
+
+public partial class Game
+{
+    public Game(string title, string developer, string description, decimal price,
+        DateOnly releaseDate, bool isActive, int? developerUserId)
+    {
+        Title = title;
+        Developer = developer;
+        Description = description;
+        Price = price;
+        ReleaseDate = releaseDate;
+        IsActive = isActive;
+        DeveloperUserId = developerUserId;
+    }
+}
+
+public partial class GameImage
+{
+    // GameId จะถูกเติมให้อัตโนมัติ เมื่อกำหนด game.GameImage = ...
+    public GameImage(string contentType, byte[] data, DateTime uploadedAt)
+    {
+        ContentType = contentType;
+        Data = data;
+        UploadedAt = uploadedAt;
     }
 }
 

@@ -27,6 +27,10 @@ public class DomainExceptionHandler : IExceptionHandler
         {
             DomainException e => (StatusCodeOf(e.Kind), TitleOf(e.Kind), e.Message),
 
+            // request ผิดรูปแบบระดับ HTTP เช่น ไฟล์ใหญ่เกิน RequestSizeLimit (413)
+            BadHttpRequestException e => (e.StatusCode, "Bad Request",
+                e.StatusCode == StatusCodes.Status413PayloadTooLarge ? "ไฟล์ใหญ่เกินกว่าที่ server รับได้" : e.Message),
+
             // unique constraint ใน database ทำงาน (เช่น กดซื้อซ้ำพร้อมกัน 2 ครั้ง)
             DbUpdateException { InnerException: PostgresException { SqlState: PostgresErrorCodes.UniqueViolation } } =>
                 (StatusCodes.Status409Conflict, "Conflict", "ข้อมูลซ้ำกับที่มีอยู่แล้ว กรุณารีเฟรชแล้วลองใหม่"),
@@ -55,6 +59,7 @@ public class DomainExceptionHandler : IExceptionHandler
         DomainErrorKind.Validation => StatusCodes.Status400BadRequest,
         DomainErrorKind.Unauthorized => StatusCodes.Status401Unauthorized,
         DomainErrorKind.PaymentDeclined => StatusCodes.Status402PaymentRequired,
+        DomainErrorKind.Forbidden => StatusCodes.Status403Forbidden,
         DomainErrorKind.NotFound => StatusCodes.Status404NotFound,
         DomainErrorKind.Conflict => StatusCodes.Status409Conflict,
         DomainErrorKind.ExternalService => StatusCodes.Status502BadGateway,
@@ -66,6 +71,7 @@ public class DomainExceptionHandler : IExceptionHandler
         DomainErrorKind.Validation => "Bad Request",
         DomainErrorKind.Unauthorized => "Unauthorized",
         DomainErrorKind.PaymentDeclined => "Payment Required",
+        DomainErrorKind.Forbidden => "Forbidden",
         DomainErrorKind.NotFound => "Not Found",
         DomainErrorKind.Conflict => "Conflict",
         DomainErrorKind.ExternalService => "Bad Gateway",

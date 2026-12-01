@@ -1,0 +1,55 @@
+# =====================================================================
+#  Online Game Store - รันด้วย Docker (ทางเลือกแทนการติดตั้ง PostgreSQL + pgAdmin เอง)
+#
+#  docker compose up -d --build   เปิด PostgreSQL (สร้างตาราง + ข้อมูลทดสอบให้อัตโนมัติ) และ GameStore.Api
+#  docker compose up -d db        เปิดเฉพาะ PostgreSQL (ถ้าจะ run API เองจาก Visual Studio)
+#  docker compose down            ปิดทั้งหมด (ข้อมูลยังอยู่)
+#  docker compose down -v         ปิดและลบข้อมูลทั้งหมด (ครั้งหน้าจะสร้างใหม่จาก SQL script)
+#
+#  หลังเปิดแล้ว: API อยู่ที่ http://localhost:5080  ·  PostgreSQL อยู่ที่ localhost:5433
+#  ตัว WinForms Client ยังต้อง run บน Windows ตามปกติ (Docker run โปรแกรมหน้าจอ Windows ไม่ได้)
+# =====================================================================
+name: gamestore
+
+services:
+  # ---------- Database Tier ----------
+  db:
+    image: postgres:18
+    restart: unless-stopped           # เปิด Docker Desktop แล้ว container จะเปิดตามเอง
+    environment:
+      POSTGRES_PASSWORD: postgres     # รหัสของ superuser "postgres" ใน container นี้เท่านั้น
+      POSTGRES_DB: gamestore
+      # เวลาไทย: ถ้าไม่ตั้ง container จะใช้ UTC ทำให้ LOCALTIMESTAMP (ข้อมูลทดสอบ) ช้ากว่าจริง 7 ชม.
+      TZ: Asia/Bangkok
+      PGTZ: Asia/Bangkok
+    ports:
+      - "5433:5432"                   # ใช้ 5433 จะได้ไม่ชนกับ PostgreSQL ที่ติดตั้งในเครื่อง (5432)
+    volumes:
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro   # สคริปต์ที่รันครั้งแรกครั้งเดียว
+      - ./database:/sql:ro                               # SQL script ชุดเดียวกับที่ใช้ใน pgAdmin
+      - gamestore-data:/var/lib/postgresql               # เก็บข้อมูลไว้ แม้ปิด container
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d gamestore"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  # ---------- Server Tier (Domain Layer + Data Access Layer) ----------
+  api:
+    build:
+      context: .
+      dockerfile: GameStore.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development   # เปิด /openapi/v1.json
+      TZ: Asia/Bangkok                      # DateTime.Now (เวลาซื้อ/คืนเงิน) เป็นเวลาไทย ตรงกับ database
+      # ใน Docker ตัว API ต่อ database ด้วยชื่อ service "db" (ไม่ใช่ localhost)
+      ConnectionStrings__GameStore: "Host=db; Port=5432; Database=gamestore; Username=gamestore_app; Password=GameStore01f2e2fa"
+    ports:
+      - "5080:8080"                   # Client เรียก http://localhost:5080/api/v1/ ได้เหมือนเดิม
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  gamestore-data:

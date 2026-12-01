@@ -27,7 +27,7 @@
 
 | Layer (logical) | หน้าที่ | Project / โฟลเดอร์ | Tier (physical) |
 |---|---|---|---|
-| **Presentation Layer** | สื่อสารกับ Customer (หน้าจอ) | `GameStore.Client` (Forms, UI) | Client Tier |
+| **Presentation Layer** | สื่อสารกับ Customer และ Developer (หน้าจอ) | `GameStore.Client` (Forms, UI) | Client Tier |
 | ↳ ตัวเรียก REST API | แปลงการกดปุ่มเป็น HTTP request | `GameStore.Client/Services` (`RestUtil`, `StoreApi`) | Client Tier |
 | **Domain Layer** | Business logic และกฎทั้งหมด | `GameStore.Api/Domain` (Services, Rules) | Server Tier |
 | ↳ REST API | รับ request แล้วส่งต่อให้ Domain และแปลงผลเป็น status code | `GameStore.Api/Controllers`, `ErrorHandling` | Server Tier |
@@ -44,6 +44,20 @@ GameStore.Client  ──HTTP/JSON──▶  GameStore.Api (Controllers ▶ Domai
 
 - Client **ไม่ได้อ้างอิง** `GameStore.DataAccess` และไม่รู้จัก connection string
 - Domain ไม่รู้จัก HTTP: แค่ throw `DomainException` แล้ว `DomainExceptionHandler` จะแปลงเป็น status code ให้
+
+### เส้นทางของรูปปกเกม (ตั้งแต่เลือกไฟล์จนถึงหน้าร้าน)
+
+```
+[Developer] เลือกไฟล์ PNG/JPG ใน GameEditorForm
+   └─▶ StoreApi.UploadGameImageAsync  ──PUT multipart/form-data──▶  DevelopersController.UploadImage (IFormFile → byte[])
+          └─▶ DeveloperGameService.UploadImageAsync ── ImageRules.Validate (ตรวจ magic bytes, ≤ 2 MB)
+                 └─▶ EF: game.GameImage = new GameImage(...) ──INSERT/UPDATE──▶ PostgreSQL game_images.data (bytea)
+
+[Customer] เปิดหน้าร้าน
+   └─▶ GET /games  (JSON มีแค่ imageUpdatedAt ไม่มีตัวรูป → list โหลดเร็ว)
+   └─▶ GameCard.LoadCoverAsync ──GET /games/{id}/image──▶ CatalogController ตอบเป็นไฟล์รูป (Content-Type: image/png)
+          └─▶ GameImageCache เก็บรูปไว้ในหน่วยความจำ (key = gameId + imageUpdatedAt)
+```
 
 ## 2.3 C4 Model
 

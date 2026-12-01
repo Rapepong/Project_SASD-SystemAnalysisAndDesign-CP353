@@ -3,9 +3,39 @@ using System.Drawing.Text;
 
 namespace GameStore.Client.UI;
 
-// วาดภาพปกเกมขึ้นมาเอง (ไล่สีตามแนวเกม + ชื่อเกม) จึงไม่ต้องมีไฟล์รูป
+// วาดภาพปกเกม
+//   - ถ้านักพัฒนาใส่รูปปกไว้ (image != null) จะวาดรูปนั้นให้เต็มกรอบ
+//   - ถ้าไม่มีรูป จะวาดปกขึ้นมาเอง (ไล่สีตามแนวเกม + ชื่อเกม)
 public static class CoverPainter
 {
+    public static void Paint(Graphics g, Rectangle bounds, string title, IReadOnlyList<string> genres, Image? image)
+    {
+        if (image != null)
+            PaintImage(g, bounds, image);
+        else
+            Paint(g, bounds, title, genres);
+    }
+
+    // สร้างภาพปกย่อเป็น Bitmap (ใช้ในตาราง)
+    public static Bitmap RenderThumbnail(string title, IReadOnlyList<string> genres, Image? image, int width, int height)
+    {
+        var bitmap = new Bitmap(width, height);
+        using var g = Graphics.FromImage(bitmap);
+        Paint(g, new Rectangle(0, 0, width, height), title, genres, image);
+        return bitmap;
+    }
+
+    // วาดรูปให้เต็มกรอบโดยไม่เสียสัดส่วน (ตัดส่วนเกินออกตรงกลาง แบบ "cover")
+    public static void PaintImage(Graphics g, Rectangle bounds, Image image)
+    {
+        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+        float scale = Math.Max((float)bounds.Width / image.Width, (float)bounds.Height / image.Height);
+        float srcWidth = bounds.Width / scale;
+        float srcHeight = bounds.Height / scale;
+        var source = new RectangleF((image.Width - srcWidth) / 2, (image.Height - srcHeight) / 2, srcWidth, srcHeight);
+        g.DrawImage(image, bounds, source, GraphicsUnit.Pixel);
+    }
+
     public static void Paint(Graphics g, Rectangle bounds, string title, IReadOnlyList<string> genres)
     {
         g.SmoothingMode = SmoothingMode.AntiAlias;

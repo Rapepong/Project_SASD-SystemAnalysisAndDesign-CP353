@@ -12,6 +12,7 @@ Table users {
   password_hash varchar(200) [not null]
   display_name varchar(100) [not null]
   email varchar(100) [not null]
+  role integer [not null, default: 0, note: '0 = Customer, 1 = Developer']
   created_at timestamp [not null, default: `LOCALTIMESTAMP`]
 }
 
@@ -27,7 +28,16 @@ Table games {
   description varchar(2000) [not null, default: '']
   price money [not null]
   release_date date [not null]
-  is_active boolean [not null, default: true]
+  is_active boolean [not null, note: 'true = วางขาย, false = ซ่อนจากร้าน']
+  developer_user_id integer [ref: > users.id, note: 'บัญชีนักพัฒนาที่เป็นเจ้าของเกม (NULL = ร้านลงเอง)']
+}
+
+Table game_images {
+  game_id integer [pk, ref: - games.id]
+  content_type varchar(50) [not null, note: 'image/png หรือ image/jpeg']
+  data bytea [not null, note: 'ไฟล์รูป (binary) ไม่เกิน 2 MB']
+  uploaded_at timestamp [not null]
+  Note: 'รูปปกเกม เก็บใน PostgreSQL เป็น bytea (1 เกม : 0..1 รูป)'
 }
 
 Table game_genres {

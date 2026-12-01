@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -16,23 +17,59 @@ public static class RestUtil
     private static readonly JsonSerializerOptions jsonOptions = new(JsonSerializerDefaults.Web);
 
     public static Task<T> Get<T>(string baseUri, string path) =>
-        Send<T>(HttpMethod.Get, baseUri, path, null);
+        SendJson<T>(HttpMethod.Get, baseUri, path, null);
 
     public static Task<T> Post<T>(string baseUri, string path, object? body) =>
-        Send<T>(HttpMethod.Post, baseUri, path, body);
+        SendJson<T>(HttpMethod.Post, baseUri, path, body);
 
-    public static async Task Delete(string baseUri, string path) =>
-        await Send<object?>(HttpMethod.Delete, baseUri, path, null);
+    public static Task<T> Put<T>(string baseUri, string path, object? body) =>
+        SendJson<T>(HttpMethod.Put, baseUri, path, body);
 
-    private static async Task<T> Send<T>(HttpMethod method, string baseUri, string path, object? body)
+    public static async Task Delete(string baseUri, string path)
+    {
+        using var response = await SendAsync(HttpMethod.Delete, baseUri, path, null);
+    }
+
+    // upload ไฟล์แบบ multipart/form-data (แบบเดียวกับการแนบไฟล์ในฟอร์มบนเว็บ) field ชื่อ "file"
+    public static async Task PutFile(string baseUri, string path, byte[] data, string fileName, string contentType)
+    {
+        var form = new MultipartFormDataContent();
+        var file = new ByteArrayContent(data);
+        file.Headers.ContentType = new MediaTypeHeaderValue(contentType);
+        form.Add(file, "file", fileName);
+
+        using var response = await SendAsync(HttpMethod.Put, baseUri, path, form);
+    }
+
+    // ดาวน์โหลดข้อมูล binary (เช่น รูปภาพ) ไม่ใช่ JSON
+    public static async Task<byte[]> GetBytes(string baseUri, string path)
+    {
+        using var response = await SendAsync(HttpMethod.Get, baseUri, path, null);
+        return await response.Content.ReadAsByteArrayAsync();
+    }
+
+    // ส่ง body เป็น JSON และอ่านผลลัพธ์ที่เป็น JSON กลับมาเป็น object ชนิด T
+    private static async Task<T> SendJson<T>(HttpMethod method, string baseUri, string path, object? body)
+    {
+        HttpContent? content = body == null ? null : JsonContent.Create(body, body.GetType(), options: jsonOptions);
+        using var response = await SendAsync(method, baseUri, path, content);
+
+        // 204 No Content ไม่มี body
+        if (response.StatusCode == System.Net.HttpStatusCode.NoContent || typeof(T) == typeof(object))
+            return default!;
+
+        T? result = await response.Content.ReadFromJsonAsync<T>(jsonOptions);
+        return result ?? throw new ApiException((int)response.StatusCode, "server ส่งข้อมูลกลับมาว่างเปล่า");
+    }
+
+    // ส่ง request แล้วคืน response ที่สำเร็จ (2xx) ถ้าไม่สำเร็จจะ throw ApiException
+    private static async Task<HttpResponseMessage> SendAsync(HttpMethod method, string baseUri, string path, HttpContent? content)
     {
         // ต่อ string เอง ไม่ใช้ new Uri(base, path)
         // เพราะ path แบบ "users:login" จะถูกตีความผิดเป็น URI ที่มี scheme ชื่อ "users"
         string url = baseUri.TrimEnd('/') + "/" + path.TrimStart('/');
 
-        using var request = new HttpRequestMessage(method, url);
-        if (body != null)
-            request.Content = JsonContent.Create(body, body.GetType(), options: jsonOptions);
+        using var request = new HttpRequestMessage(method, url) { Content = content };
 
         HttpResponseMessage response;
         try
@@ -48,18 +85,12 @@ public static class RestUtil
             throw new ApiException(0, "server ไม่ตอบสนอง (time-out) กรุณาลองใหม่");
         }
 
-        using (response)
+        if (!response.IsSuccessStatusCode)
         {
-            if (!response.IsSuccessStatusCode)
+            using (response)
                 throw new ApiException((int)response.StatusCode, await ReadErrorMessage(response));
-
-            // 204 No Content ไม่มี body
-            if (response.StatusCode == System.Net.HttpStatusCode.NoContent || typeof(T) == typeof(object))
-                return default!;
-
-            T? result = await response.Content.ReadFromJsonAsync<T>(jsonOptions);
-            return result ?? throw new ApiException((int)response.StatusCode, "server ส่งข้อมูลกลับมาว่างเปล่า");
         }
+        return response;
     }
 
     // อ่าน body แบบ Problem Details เช่น { "title": "Conflict", "status": 409, "detail": "..." }

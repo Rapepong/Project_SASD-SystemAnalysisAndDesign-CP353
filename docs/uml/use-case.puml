@@ -9,7 +9,11 @@ skinparam usecase {
 }
 
 actor "Customer\n(ลูกค้า)" as Customer
+actor "Developer\n(นักพัฒนาเกม)" as Developer
 actor "Bank\n(ธนาคาร)\n<<simulated>>" as Bank
+
+' Developer ทำได้ทุกอย่างที่ Customer ทำได้ (generalization)
+Developer --|> Customer
 
 rectangle "Online Game Store (OGS)" {
   usecase "ซื้อเกมออนไลน์\n(Buy Games Online)\n<<kite level>>" as UC0
@@ -24,6 +28,10 @@ rectangle "Online Game Store (OGS)" {
   usecase "เล่นเกม\n(Play Game)" as UC9
   usecase "ขอคืนเงิน\n(Request Refund)" as UC10
   usecase "ดูประวัติการซื้อ\n(View Purchase History)" as UC11
+  usecase "สร้างเกมใหม่\n(Create Game)" as UC12
+  usecase "แก้ไขเกม / เปิด-ปิดการขาย\n(Edit Game)" as UC13
+  usecase "ใส่รูปปกเกม\n(Upload Cover Image)" as UC14
+  usecase "ดูเกมของฉันและยอดขาย\n(View My Games & Sales)" as UC15
 }
 
 Customer --> UC0
@@ -38,6 +46,11 @@ Customer --> UC8
 Customer --> UC9
 Customer --> UC10
 Customer --> UC11
+
+Developer --> UC12
+Developer --> UC13
+Developer --> UC14
+Developer --> UC15
 
 UC7 --> Bank
 UC10 --> Bank

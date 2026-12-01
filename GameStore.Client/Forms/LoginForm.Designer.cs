@@ -39,6 +39,7 @@ namespace GameStore.Client.Forms
             txtDisplayName = new TextBox();
             lblEmail = new Label();
             txtEmail = new TextBox();
+            chkDeveloper = new CheckBox();
             btnSubmit = new Button();
             lnkToggleMode = new LinkLabel();
             lblHint = new Label();
@@ -57,6 +58,7 @@ namespace GameStore.Client.Forms
             flowMain.Controls.Add(txtDisplayName);
             flowMain.Controls.Add(lblEmail);
             flowMain.Controls.Add(txtEmail);
+            flowMain.Controls.Add(chkDeveloper);
             flowMain.Controls.Add(btnSubmit);
             flowMain.Controls.Add(lnkToggleMode);
             flowMain.Controls.Add(lblHint);
@@ -173,6 +175,18 @@ namespace GameStore.Client.Forms
             txtEmail.Size = new Size(336, 30);
             txtEmail.TabIndex = 9;
             //
+            // chkDeveloper
+            //
+            chkDeveloper.AutoSize = true;
+            chkDeveloper.ForeColor = Color.FromArgb(102, 192, 244);
+            chkDeveloper.Location = new Point(43, 386);
+            chkDeveloper.Margin = new Padding(3, 0, 3, 4);
+            chkDeveloper.Name = "chkDeveloper";
+            chkDeveloper.Size = new Size(285, 27);
+            chkDeveloper.TabIndex = 10;
+            chkDeveloper.Text = "สมัครเป็นนักพัฒนาเกม (Developer) เพื่อลงขายเกม";
+            chkDeveloper.UseVisualStyleBackColor = true;
+            //
             // btnSubmit
             //
             btnSubmit.BackColor = Color.FromArgb(92, 126, 16);
@@ -212,7 +226,7 @@ namespace GameStore.Client.Forms
             lblHint.Name = "lblHint";
             lblHint.Size = new Size(260, 23);
             lblHint.TabIndex = 12;
-            lblHint.Text = "บัญชีทดสอบ: player1 / pass1234";
+            lblHint.Text = "บัญชีทดสอบ: player1 / pass1234\r\nบัญชีนักพัฒนาเกม: dev1 / pass1234";
             //
             // LoginForm
             //
@@ -249,6 +263,7 @@ namespace GameStore.Client.Forms
         private TextBox txtDisplayName;
         private Label lblEmail;
         private TextBox txtEmail;
+        private CheckBox chkDeveloper;
         private Button btnSubmit;
         private LinkLabel lnkToggleMode;
         private Label lblHint;

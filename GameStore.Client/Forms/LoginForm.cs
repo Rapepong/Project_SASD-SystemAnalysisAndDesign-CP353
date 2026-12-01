@@ -24,6 +24,7 @@ namespace GameStore.Client.Forms
             txtDisplayName.Visible = value;
             lblEmail.Visible = value;
             txtEmail.Visible = value;
+            chkDeveloper.Visible = value;
 
             lblSubtitle.Text = value ? "สมัครสมาชิกใหม่" : "เข้าสู่ระบบเพื่อเลือกซื้อเกม";
             btnSubmit.Text = value ? "สมัครสมาชิก" : "เข้าสู่ระบบ";
@@ -45,8 +46,9 @@ namespace GameStore.Client.Forms
             {
                 if (registerMode)
                 {
+                    var role = chkDeveloper.Checked ? UserRole.Developer : UserRole.Customer;
                     user = await StoreApi.RegisterAsync(new RegisterRequest(
-                        txtUsername.Text, txtPassword.Text, txtDisplayName.Text, txtEmail.Text));
+                        txtUsername.Text, txtPassword.Text, txtDisplayName.Text, txtEmail.Text, role));
                 }
                 else
                 {

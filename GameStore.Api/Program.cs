@@ -26,6 +26,7 @@ builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<PurchaseService>();
 builder.Services.AddScoped<LibraryService>();
 builder.Services.AddScoped<RefundService>();
+builder.Services.AddScoped<DeveloperGameService>();
 
 // ---------------- REST API ----------------
 builder.Services.AddControllers();

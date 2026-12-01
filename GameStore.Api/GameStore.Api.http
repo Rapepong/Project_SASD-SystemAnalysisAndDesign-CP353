@@ -111,3 +111,70 @@ Content-Type: application/json
 
 ### ประวัติการคืนเงิน
 GET {{Api}}/users/{{UserId}}/refunds
+
+### ---------- Developer (บัญชี dev1 = user id 3) ----------
+
+@DevId = 3
+
+### สมัครเป็นนักพัฒนาเกม (role = 1) -> 201
+POST {{Api}}/users
+Content-Type: application/json
+
+{
+  "username": "newstudio",
+  "password": "pass1234",
+  "displayName": "New Studio",
+  "email": "studio@example.com",
+  "role": 1
+}
+
+### เกมทั้งหมดของ dev1 + ยอดขาย
+GET {{Api}}/developers/{{DevId}}/games
+
+### ลูกค้าธรรมดาเรียกไม่ได้ -> 403 Forbidden
+GET {{Api}}/developers/1/games
+
+### สร้างเกมใหม่ -> 201 Created (จด id ใน response ไว้ใช้ข้อถัดไป)
+POST {{Api}}/developers/{{DevId}}/games
+Content-Type: application/json
+
+{
+  "title": "Pixel Raiders",
+  "description": "ยิงยานอวกาศแบบพิกเซลย้อนยุค 8-bit",
+  "price": 249,
+  "releaseDate": "2026-11-20",
+  "isActive": true,
+  "genreIds": [1, 10]
+}
+
+### แก้ไขเกม (ทั้งก้อน) เช่น เปลี่ยนราคา / ซ่อนจากร้าน (isActive = false)
+PUT {{Api}}/developers/{{DevId}}/games/16
+Content-Type: application/json
+
+{
+  "title": "Tactics Arena",
+  "description": "วางแผนจัดทีมฮีโร่ประลองบนกระดานแบบ PvP",
+  "price": 199,
+  "releaseDate": "2024-06-01",
+  "isActive": true,
+  "genreIds": [4]
+}
+
+### upload รูปปกให้เกม 16 (ไฟล์อยู่ใน docs/sample-covers) -> 204
+# บรรทัด "< ../docs/..." คือให้อ่านเนื้อไฟล์มาใส่ใน body
+# ถ้า Visual Studio รุ่นที่ใช้ส่งแบบนี้ไม่ได้ ให้ใช้ curl แทน (ดู docs/04-rest-api.md) หรือ upload ผ่านหน้าจอ "จัดการเกม"
+PUT {{Api}}/developers/{{DevId}}/games/16/image
+Content-Type: multipart/form-data; boundary=----GameStoreBoundary
+
+------GameStoreBoundary
+Content-Disposition: form-data; name="file"; filename="pixel-raiders.png"
+Content-Type: image/png
+
+< ../docs/sample-covers/pixel-raiders.png
+------GameStoreBoundary--
+
+### ดูรูปปก (เปิดใน browser ได้: http://localhost:5080/api/v1/games/16/image)
+GET {{Api}}/games/16/image
+
+### ลบรูปปก -> 204
+DELETE {{Api}}/developers/{{DevId}}/games/16/image

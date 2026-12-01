@@ -14,6 +14,7 @@ namespace GameStore.Client.Forms
 
         private int? selectedGenreId;
         private CartDto? cart;
+        private List<GenreDto> genres = [];
 
         public bool LogoutRequested { get; private set; }
 
@@ -25,13 +26,16 @@ namespace GameStore.Client.Forms
             var user = Session.CurrentUser!;
             lblUser.Text = $"{user.DisplayName}  ({user.Username})";
             Text = $"Game Store - {user.DisplayName}";
+
+            // เมนู "จัดการเกม" แสดงเฉพาะบัญชีนักพัฒนาเกม
+            btnNavDeveloper.Visible = Session.IsDeveloper;
         }
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
             await Ui.RunAsync(this, async () =>
             {
-                List<GenreDto> genres = await StoreApi.GetGenresAsync();
+                genres = await StoreApi.GetGenresAsync();
                 BuildGenreChips(genres);
                 await RefreshOwnershipAsync();
             });
@@ -43,7 +47,7 @@ namespace GameStore.Client.Forms
         // =================================================================
         private async Task ShowPageAsync(Panel page)
         {
-            foreach (Panel p in new[] { pnlStore, pnlCart, pnlLibrary, pnlHistory })
+            foreach (Panel p in new[] { pnlStore, pnlCart, pnlLibrary, pnlHistory, pnlDeveloper })
                 p.Visible = p == page;
 
             var navButtons = new Dictionary<Panel, Button>
@@ -52,6 +56,7 @@ namespace GameStore.Client.Forms
                 [pnlCart] = btnNavCart,
                 [pnlLibrary] = btnNavLibrary,
                 [pnlHistory] = btnNavHistory,
+                [pnlDeveloper] = btnNavDeveloper,
             };
             foreach (var (panel, button) in navButtons)
             {
@@ -63,12 +68,14 @@ namespace GameStore.Client.Forms
             else if (page == pnlCart) await LoadCartAsync();
             else if (page == pnlLibrary) await LoadLibraryAsync();
             else if (page == pnlHistory) await LoadHistoryAsync();
+            else if (page == pnlDeveloper) await LoadDeveloperGamesAsync();
         }
 
         private async void btnNavStore_Click(object sender, EventArgs e) => await ShowPageAsync(pnlStore);
         private async void btnNavCart_Click(object sender, EventArgs e) => await ShowPageAsync(pnlCart);
         private async void btnNavLibrary_Click(object sender, EventArgs e) => await ShowPageAsync(pnlLibrary);
         private async void btnNavHistory_Click(object sender, EventArgs e) => await ShowPageAsync(pnlHistory);
+        private async void btnNavDeveloper_Click(object sender, EventArgs e) => await ShowPageAsync(pnlDeveloper);
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
@@ -182,6 +189,7 @@ namespace GameStore.Client.Forms
                     card.OpenRequested += async (_, _) => await OpenGameDetailAsync(game.Id);
                     card.AddToCartRequested += async (_, _) => await AddToCartAsync(game.Id, game.Title);
                     flowGames.Controls.Add(card);
+                    _ = card.LoadCoverAsync();   // โหลดรูปปกจาก database แบบไม่ต้องรอ (การ์ดแสดงได้ทันที)
                 }
                 flowGames.ResumeLayout();
 
@@ -382,6 +390,75 @@ namespace GameStore.Client.Forms
         }
 
         // =================================================================
+        //  หน้าจัดการเกม (เฉพาะ Developer)
+        // =================================================================
+        private async Task LoadDeveloperGamesAsync(int? selectGameId = null)
+        {
+            List<DeveloperGameDto> myGames = [];
+            bool ok = await Ui.RunAsync(this, async () =>
+                myGames = await StoreApi.GetMyGamesAsync(Session.UserId));
+            if (!ok) return;
+
+            gridDevGames.Rows.Clear();
+            foreach (var game in myGames)
+            {
+                int row = gridDevGames.Rows.Add(
+                    CoverPainter.RenderThumbnail(game.Title, game.Genres, null, 112, 63),
+                    game.Title,
+                    Theme.Money(game.Price),
+                    string.Join(", ", game.Genres),
+                    game.IsActive ? "วางขาย" : "ซ่อนอยู่",
+                    game.ImageUpdatedAt == null ? "-" : "มีรูปปก",
+                    game.SoldCount,
+                    Theme.Money(game.Revenue));
+                gridDevGames.Rows[row].Tag = game;
+                gridDevGames.Rows[row].Cells[4].Style.ForeColor = game.IsActive ? Theme.GreenText : Theme.Muted;
+                if (game.Id == selectGameId)
+                    gridDevGames.CurrentCell = gridDevGames.Rows[row].Cells[1];
+            }
+
+            lblDevTitle.Text = $"เกมของฉัน (Developer) - {myGames.Count} เกม";
+            btnEditGame.Enabled = myGames.Count > 0;
+            SetStatus(myGames.Count == 0 ? "ยังไม่มีเกม กด \"สร้างเกมใหม่\" เพื่อเริ่มขาย" : "ดับเบิลคลิกที่เกมเพื่อแก้ไข");
+
+            // โหลดรูปปกจริงมาแทนภาพย่อที่วาดไว้
+            foreach (DataGridViewRow row in gridDevGames.Rows)
+            {
+                if (row.Tag is DeveloperGameDto { ImageUpdatedAt: not null } game)
+                {
+                    Image? image = await GameImageCache.GetAsync(game.Id, game.ImageUpdatedAt);
+                    if (image != null && !IsDisposed && row.DataGridView != null)
+                        row.Cells[0].Value = CoverPainter.RenderThumbnail(game.Title, game.Genres, image, 112, 63);
+                }
+            }
+        }
+
+        private async void btnNewGame_Click(object sender, EventArgs e) => await OpenGameEditorAsync(null);
+
+        private async void btnEditGame_Click(object sender, EventArgs e)
+        {
+            if (gridDevGames.CurrentRow?.Tag is DeveloperGameDto game)
+                await OpenGameEditorAsync(game);
+        }
+
+        private async void gridDevGames_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && gridDevGames.Rows[e.RowIndex].Tag is DeveloperGameDto game)
+                await OpenGameEditorAsync(game);
+        }
+
+        private async Task OpenGameEditorAsync(DeveloperGameDto? game)
+        {
+            using var form = new GameEditorForm(genres, game);
+            form.ShowDialog(this);
+
+            // โหลดใหม่เสมอ (แม้กดปิด) เพราะอาจบันทึกข้อมูลเกมสำเร็จไปแล้วบางส่วน
+            await LoadDeveloperGamesAsync(form.SavedGame?.Id);
+            if (form.SavedGame != null)
+                SetStatus($"บันทึกเกม '{form.SavedGame.Title}' แล้ว");
+        }
+
+        // =================================================================
         //  ตั้งค่าคอลัมน์ของตาราง
         // =================================================================
         private void SetupGrids()
@@ -418,6 +495,26 @@ namespace GameStore.Client.Forms
             Theme.AddColumn(gridRefunds, "จำนวนเงิน", 10, right);
             Theme.AddColumn(gridRefunds, "เหตุผล", 30);
             Theme.AddColumn(gridRefunds, "เลขอ้างอิงธนาคาร", 20);
+
+            Theme.StyleGrid(gridDevGames);
+            gridDevGames.RowTemplate.Height = 72;
+            var coverColumn = new DataGridViewImageColumn
+            {
+                HeaderText = "ปก",
+                ImageLayout = DataGridViewImageCellLayout.Zoom,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.None,
+                Width = 128,
+            };
+            coverColumn.DefaultCellStyle.NullValue = null;   // ไม่ให้แสดงไอคอนกากบาทแดงตอนยังไม่มีรูป
+            coverColumn.DefaultCellStyle.Padding = new Padding(4);
+            gridDevGames.Columns.Add(coverColumn);
+            Theme.AddColumn(gridDevGames, "ชื่อเกม", 24);
+            Theme.AddColumn(gridDevGames, "ราคา", 10, right);
+            Theme.AddColumn(gridDevGames, "แนวเกม", 20);
+            Theme.AddColumn(gridDevGames, "สถานะ", 10, center);
+            Theme.AddColumn(gridDevGames, "รูปปก", 10, center);
+            Theme.AddColumn(gridDevGames, "ขายได้", 8, center);
+            Theme.AddColumn(gridDevGames, "รายได้", 12, right);
         }
     }
 }

@@ -18,6 +18,8 @@ public partial class GameStoreContext : DbContext
 
     public virtual DbSet<Game> Games { get; set; }
 
+    public virtual DbSet<GameImage> GameImages { get; set; }
+
     public virtual DbSet<Genre> Genres { get; set; }
 
     public virtual DbSet<LibraryItem> LibraryItems { get; set; }
@@ -61,7 +63,8 @@ public partial class GameStoreContext : DbContext
 
             entity.Property(e => e.Id).UseIdentityAlwaysColumn();
             entity.Property(e => e.Description).HasDefaultValueSql("''::character varying");
-            entity.Property(e => e.IsActive).HasDefaultValue(true);
+
+            entity.HasOne(d => d.DeveloperUser).WithMany(p => p.Games).HasConstraintName("games_developer_user_id_fkey");
 
             entity.HasMany(d => d.Genres).WithMany(p => p.Games)
                 .UsingEntity<Dictionary<string, object>>(
@@ -81,6 +84,17 @@ public partial class GameStoreContext : DbContext
                         j.IndexerProperty<int>("GameId").HasColumnName("game_id");
                         j.IndexerProperty<int>("GenreId").HasColumnName("genre_id");
                     });
+        });
+
+        modelBuilder.Entity<GameImage>(entity =>
+        {
+            entity.HasKey(e => e.GameId).HasName("game_images_pkey");
+
+            entity.Property(e => e.GameId).ValueGeneratedNever();
+
+            entity.HasOne(d => d.Game).WithOne(p => p.GameImage)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("game_images_game_id_fkey");
         });
 
         modelBuilder.Entity<Genre>(entity =>

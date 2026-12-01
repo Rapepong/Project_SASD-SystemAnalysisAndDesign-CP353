@@ -30,11 +30,17 @@ public partial class User
     [StringLength(100)]
     public string Email { get; set; } = null!;
 
+    [Column("role")]
+    public int Role { get; set; }
+
     [Column("created_at", TypeName = "timestamp without time zone")]
     public DateTime CreatedAt { get; set; }
 
     [InverseProperty("User")]
     public virtual ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
+
+    [InverseProperty("DeveloperUser")]
+    public virtual ICollection<Game> Games { get; set; } = new List<Game>();
 
     [InverseProperty("User")]
     public virtual ICollection<LibraryItem> LibraryItems { get; set; } = new List<LibraryItem>();

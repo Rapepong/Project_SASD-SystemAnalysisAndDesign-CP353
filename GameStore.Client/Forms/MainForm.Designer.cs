@@ -34,6 +34,7 @@ namespace GameStore.Client.Forms
             btnNavCart = new Button();
             btnNavLibrary = new Button();
             btnNavHistory = new Button();
+            btnNavDeveloper = new Button();
             lblUser = new Label();
             btnLogout = new Button();
             lblStatus = new Label();
@@ -69,6 +70,13 @@ namespace GameStore.Client.Forms
             lblOrders = new Label();
             gridRefunds = new DataGridView();
             lblRefunds = new Label();
+            pnlDeveloper = new Panel();
+            gridDevGames = new DataGridView();
+            pnlDevActions = new Panel();
+            btnNewGame = new Button();
+            btnEditGame = new Button();
+            lblDevNote = new Label();
+            lblDevTitle = new Label();
             pnlTop.SuspendLayout();
             pnlStore.SuspendLayout();
             pnlStoreFilter.SuspendLayout();
@@ -85,6 +93,9 @@ namespace GameStore.Client.Forms
             splitHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gridOrders).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridRefunds).BeginInit();
+            pnlDeveloper.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)gridDevGames).BeginInit();
+            pnlDevActions.SuspendLayout();
             SuspendLayout();
             //
             // pnlTop
@@ -95,6 +106,7 @@ namespace GameStore.Client.Forms
             pnlTop.Controls.Add(btnNavCart);
             pnlTop.Controls.Add(btnNavLibrary);
             pnlTop.Controls.Add(btnNavHistory);
+            pnlTop.Controls.Add(btnNavDeveloper);
             pnlTop.Controls.Add(lblUser);
             pnlTop.Controls.Add(btnLogout);
             pnlTop.Dock = DockStyle.Top;
@@ -170,13 +182,29 @@ namespace GameStore.Client.Forms
             btnNavHistory.UseVisualStyleBackColor = false;
             btnNavHistory.Click += btnNavHistory_Click;
             //
+            // btnNavDeveloper
+            //
+            btnNavDeveloper.Cursor = Cursors.Hand;
+            btnNavDeveloper.FlatAppearance.BorderSize = 0;
+            btnNavDeveloper.FlatStyle = FlatStyle.Flat;
+            btnNavDeveloper.Font = new Font("Leelawadee UI", 10F, FontStyle.Bold);
+            btnNavDeveloper.ForeColor = Color.FromArgb(102, 192, 244);
+            btnNavDeveloper.Location = new Point(730, 14);
+            btnNavDeveloper.Name = "btnNavDeveloper";
+            btnNavDeveloper.Size = new Size(130, 36);
+            btnNavDeveloper.TabIndex = 5;
+            btnNavDeveloper.Text = "จัดการเกม";
+            btnNavDeveloper.UseVisualStyleBackColor = false;
+            btnNavDeveloper.Visible = false;
+            btnNavDeveloper.Click += btnNavDeveloper_Click;
+            //
             // lblUser
             //
             lblUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblUser.ForeColor = Color.FromArgb(199, 213, 224);
-            lblUser.Location = new Point(740, 14);
+            lblUser.Location = new Point(866, 14);
             lblUser.Name = "lblUser";
-            lblUser.Size = new Size(300, 36);
+            lblUser.Size = new Size(178, 36);
             lblUser.TabIndex = 5;
             lblUser.Text = "ผู้ใช้";
             lblUser.TextAlign = ContentAlignment.MiddleRight;
@@ -591,6 +619,93 @@ namespace GameStore.Client.Forms
             lblRefunds.Text = "ประวัติการคืนเงิน";
             lblRefunds.TextAlign = ContentAlignment.BottomLeft;
             //
+            // pnlDeveloper
+            //
+            pnlDeveloper.Controls.Add(gridDevGames);
+            pnlDeveloper.Controls.Add(pnlDevActions);
+            pnlDeveloper.Controls.Add(lblDevTitle);
+            pnlDeveloper.Dock = DockStyle.Fill;
+            pnlDeveloper.Location = new Point(0, 64);
+            pnlDeveloper.Name = "pnlDeveloper";
+            pnlDeveloper.Padding = new Padding(24, 12, 24, 12);
+            pnlDeveloper.Size = new Size(1180, 668);
+            pnlDeveloper.TabIndex = 6;
+            pnlDeveloper.Visible = false;
+            //
+            // gridDevGames
+            //
+            gridDevGames.Dock = DockStyle.Fill;
+            gridDevGames.Location = new Point(24, 60);
+            gridDevGames.Name = "gridDevGames";
+            gridDevGames.Size = new Size(1132, 532);
+            gridDevGames.TabIndex = 1;
+            gridDevGames.CellDoubleClick += gridDevGames_CellDoubleClick;
+            //
+            // pnlDevActions
+            //
+            pnlDevActions.Controls.Add(btnNewGame);
+            pnlDevActions.Controls.Add(btnEditGame);
+            pnlDevActions.Controls.Add(lblDevNote);
+            pnlDevActions.Dock = DockStyle.Bottom;
+            pnlDevActions.Location = new Point(24, 592);
+            pnlDevActions.Name = "pnlDevActions";
+            pnlDevActions.Size = new Size(1132, 64);
+            pnlDevActions.TabIndex = 2;
+            //
+            // btnNewGame
+            //
+            btnNewGame.BackColor = Color.FromArgb(92, 126, 16);
+            btnNewGame.Cursor = Cursors.Hand;
+            btnNewGame.FlatAppearance.BorderSize = 0;
+            btnNewGame.FlatStyle = FlatStyle.Flat;
+            btnNewGame.Font = new Font("Leelawadee UI", 10F, FontStyle.Bold);
+            btnNewGame.ForeColor = Color.FromArgb(210, 239, 169);
+            btnNewGame.Location = new Point(0, 14);
+            btnNewGame.Name = "btnNewGame";
+            btnNewGame.Size = new Size(200, 42);
+            btnNewGame.TabIndex = 0;
+            btnNewGame.Text = "+  สร้างเกมใหม่";
+            btnNewGame.UseVisualStyleBackColor = false;
+            btnNewGame.Click += btnNewGame_Click;
+            //
+            // btnEditGame
+            //
+            btnEditGame.BackColor = Color.FromArgb(42, 71, 94);
+            btnEditGame.Cursor = Cursors.Hand;
+            btnEditGame.FlatAppearance.BorderSize = 0;
+            btnEditGame.FlatStyle = FlatStyle.Flat;
+            btnEditGame.Font = new Font("Leelawadee UI", 10F, FontStyle.Bold);
+            btnEditGame.ForeColor = Color.FromArgb(102, 192, 244);
+            btnEditGame.Location = new Point(210, 14);
+            btnEditGame.Name = "btnEditGame";
+            btnEditGame.Size = new Size(240, 42);
+            btnEditGame.TabIndex = 1;
+            btnEditGame.Text = "แก้ไขเกม / เปลี่ยนรูปปก";
+            btnEditGame.UseVisualStyleBackColor = false;
+            btnEditGame.Click += btnEditGame_Click;
+            //
+            // lblDevNote
+            //
+            lblDevNote.Font = new Font("Leelawadee UI", 9F);
+            lblDevNote.ForeColor = Color.FromArgb(143, 152, 160);
+            lblDevNote.Location = new Point(464, 14);
+            lblDevNote.Name = "lblDevNote";
+            lblDevNote.Size = new Size(660, 42);
+            lblDevNote.TabIndex = 2;
+            lblDevNote.Text = "รูปปกเก็บใน PostgreSQL · เกมลบไม่ได้ (มีประวัติการซื้ออ้างอิงอยู่) ให้ติ๊ก \"วางขายในร้าน\" ออกเพื่อซ่อนแทน · เปลี่ยนราคาไม่กระทบคำสั่งซื้อเก่า";
+            lblDevNote.TextAlign = ContentAlignment.MiddleLeft;
+            //
+            // lblDevTitle
+            //
+            lblDevTitle.Dock = DockStyle.Top;
+            lblDevTitle.Font = new Font("Leelawadee UI", 16F, FontStyle.Bold);
+            lblDevTitle.ForeColor = Color.White;
+            lblDevTitle.Location = new Point(24, 12);
+            lblDevTitle.Name = "lblDevTitle";
+            lblDevTitle.Size = new Size(1132, 48);
+            lblDevTitle.TabIndex = 0;
+            lblDevTitle.Text = "เกมของฉัน (Developer)";
+            //
             // MainForm
             //
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -601,6 +716,7 @@ namespace GameStore.Client.Forms
             Controls.Add(pnlCart);
             Controls.Add(pnlLibrary);
             Controls.Add(pnlHistory);
+            Controls.Add(pnlDeveloper);
             Controls.Add(lblStatus);
             Controls.Add(pnlTop);
             Font = new Font("Leelawadee UI", 10F);
@@ -629,6 +745,9 @@ namespace GameStore.Client.Forms
             splitHistory.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)gridOrders).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridRefunds).EndInit();
+            pnlDeveloper.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)gridDevGames).EndInit();
+            pnlDevActions.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -640,6 +759,7 @@ namespace GameStore.Client.Forms
         private Button btnNavCart;
         private Button btnNavLibrary;
         private Button btnNavHistory;
+        private Button btnNavDeveloper;
         private Label lblUser;
         private Button btnLogout;
         private Label lblStatus;
@@ -675,5 +795,12 @@ namespace GameStore.Client.Forms
         private Label lblOrders;
         private DataGridView gridRefunds;
         private Label lblRefunds;
+        private Panel pnlDeveloper;
+        private DataGridView gridDevGames;
+        private Panel pnlDevActions;
+        private Button btnNewGame;
+        private Button btnEditGame;
+        private Label lblDevNote;
+        private Label lblDevTitle;
     }
 }

@@ -34,6 +34,26 @@ public static class StoreApi
     public static Task<GameDetailDto> GetGameAsync(int gameId) =>
         RestUtil.Get<GameDetailDto>(BaseUri, $"games/{gameId}");
 
+    // รูปปกเกม (ข้อมูล binary ของไฟล์ PNG/JPEG ที่เก็บอยู่ใน PostgreSQL)
+    public static Task<byte[]> GetGameImageAsync(int gameId) =>
+        RestUtil.GetBytes(BaseUri, $"games/{gameId}/image");
+
+    // ---------- Developer (นักพัฒนาเกม) ----------
+    public static Task<List<DeveloperGameDto>> GetMyGamesAsync(int developerId) =>
+        RestUtil.Get<List<DeveloperGameDto>>(BaseUri, $"developers/{developerId}/games");
+
+    public static Task<DeveloperGameDto> CreateGameAsync(int developerId, SaveGameRequest request) =>
+        RestUtil.Post<DeveloperGameDto>(BaseUri, $"developers/{developerId}/games", request);
+
+    public static Task<DeveloperGameDto> UpdateGameAsync(int developerId, int gameId, SaveGameRequest request) =>
+        RestUtil.Put<DeveloperGameDto>(BaseUri, $"developers/{developerId}/games/{gameId}", request);
+
+    public static Task UploadGameImageAsync(int developerId, int gameId, byte[] data, string fileName, string contentType) =>
+        RestUtil.PutFile(BaseUri, $"developers/{developerId}/games/{gameId}/image", data, fileName, contentType);
+
+    public static Task DeleteGameImageAsync(int developerId, int gameId) =>
+        RestUtil.Delete(BaseUri, $"developers/{developerId}/games/{gameId}/image");
+
     // ---------- Cart ----------
     public static Task<CartDto> GetCartAsync(int userId) =>
         RestUtil.Get<CartDto>(BaseUri, $"users/{userId}/cart");

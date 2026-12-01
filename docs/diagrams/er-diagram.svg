@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1000" viewBox="0 0 1340 1000" font-family="Leelawadee UI, Segoe UI, Tahoma, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1020" viewBox="0 0 1340 1020" font-family="Leelawadee UI, Segoe UI, Tahoma, sans-serif">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
     <path d="M0,0 L10,5 L0,10 z" fill="#707070"/></marker>
@@ -7,7 +7,7 @@
   <marker id="hollow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
     <path d="M0,0 L12,6 L0,12 z" fill="#ffffff" stroke="#707070" stroke-width="1.2"/></marker>
 </defs>
-<rect width="1340" height="1000" fill="#ffffff"/>
+<rect width="1340" height="1020" fill="#ffffff"/>
 <text x="30" y="40" font-size="20" font-weight="bold" fill="#111111" text-anchor="start" font-style="normal">ER Diagram : gamestore (PostgreSQL)</text>
 <text x="30" y="62" font-size="13" font-weight="normal" fill="#666666" text-anchor="start" font-style="normal">ไฟล์ต้นฉบับ database/gamestore.dbml (ใช้กับ dbdiagram.io)  ·  สัญลักษณ์ crow's foot</text>
 <rect x="40" y="90" width="270" height="88" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
@@ -22,6 +22,22 @@
 <text x="61" y="166.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">UQ</text>
 <text x="80" y="167" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">name</text>
 <text x="300" y="167" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(50)</text>
+<rect x="40" y="230" width="270" height="136" rx="6" fill="#ffffff" stroke="#2f855a" stroke-width="1.6"/>
+<path d="M40,262 L40,236 Q40,230 46,230 L304,230 Q310,230 310,236 L310,262 Z" fill="#2f855a"/>
+<text x="52" y="252" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">game_images</text>
+<rect x="48" y="271" width="26" height="15" rx="3" fill="#b7791f"/>
+<text x="61" y="282.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
+<text x="80" y="283" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">game_id</text>
+<text x="300" y="283" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<rect x="41" y="290" width="268" height="24" fill="#f4f8fc"/>
+<text x="80" y="307" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">content_type</text>
+<text x="300" y="307" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(50)</text>
+<text x="80" y="331" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">data</text>
+<text x="300" y="331" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">bytea</text>
+<rect x="41" y="338" width="268" height="24" fill="#f4f8fc"/>
+<text x="80" y="355" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">uploaded_at</text>
+<text x="300" y="355" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
+<text x="40" y="384" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">รูปปกเกม (binary) ไม่เกิน 2 MB</text>
 <rect x="360" y="90" width="270" height="88" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
 <path d="M360,122 L360,96 Q360,90 366,90 L624,90 Q630,90 630,96 L630,122 Z" fill="#2b6cb0"/>
 <text x="372" y="112" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">game_genres</text>
@@ -35,7 +51,7 @@
 <text x="400" y="167" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">genre_id</text>
 <text x="620" y="167" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
 <text x="360" y="196" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">table กลางของ many-to-many</text>
-<rect x="680" y="90" width="270" height="208" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+<rect x="680" y="90" width="270" height="232" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
 <path d="M680,122 L680,96 Q680,90 686,90 L944,90 Q950,90 950,96 L950,122 Z" fill="#2b6cb0"/>
 <text x="692" y="112" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">games</text>
 <rect x="688" y="131" width="26" height="15" rx="3" fill="#c99a00"/>
@@ -57,6 +73,11 @@
 <text x="940" y="263" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">date</text>
 <text x="720" y="287" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">is_active</text>
 <text x="940" y="287" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">boolean</text>
+<rect x="681" y="294" width="268" height="24" fill="#f4f8fc"/>
+<rect x="688" y="299" width="26" height="15" rx="3" fill="#2f855a"/>
+<text x="701" y="310.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">FK</text>
+<text x="720" y="311" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">developer_user_id</text>
+<text x="940" y="311" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
 <rect x="1030" y="90" width="270" height="136" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
 <path d="M1030,122 L1030,96 Q1030,90 1036,90 L1294,90 Q1300,90 1300,96 L1300,122 Z" fill="#2b6cb0"/>
 <text x="1042" y="112" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">cart_items</text>
@@ -76,7 +97,7 @@
 <rect x="1031" y="198" width="268" height="24" fill="#f4f8fc"/>
 <text x="1070" y="215" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">added_at</text>
 <text x="1290" y="215" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
-<rect x="1030" y="400" width="270" height="184" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+<rect x="1030" y="400" width="270" height="208" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
 <path d="M1030,432 L1030,406 Q1030,400 1036,400 L1294,400 Q1300,400 1300,406 L1300,432 Z" fill="#2b6cb0"/>
 <text x="1042" y="422" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">users</text>
 <rect x="1038" y="441" width="26" height="15" rx="3" fill="#c99a00"/>
@@ -96,8 +117,11 @@
 <text x="1070" y="549" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">email</text>
 <text x="1290" y="549" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(100)</text>
 <rect x="1031" y="556" width="268" height="24" fill="#f4f8fc"/>
-<text x="1070" y="573" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">created_at</text>
-<text x="1290" y="573" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
+<text x="1070" y="573" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">role</text>
+<text x="1290" y="573" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<text x="1070" y="597" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">created_at</text>
+<text x="1290" y="597" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
+<text x="1030" y="626" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">role: 0=Customer, 1=Developer</text>
 <rect x="680" y="400" width="270" height="208" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
 <path d="M680,432 L680,406 Q680,400 686,400 L944,400 Q950,400 950,406 L950,432 Z" fill="#2b6cb0"/>
 <text x="692" y="422" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">library_items</text>
@@ -149,68 +173,68 @@
 <text x="400" y="549" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">is_refunded</text>
 <text x="620" y="549" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">boolean</text>
 <text x="360" y="578" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">price = ราคา ณ วันที่ซื้อ</text>
-<rect x="40" y="400" width="270" height="184" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
-<path d="M40,432 L40,406 Q40,400 46,400 L304,400 Q310,400 310,406 L310,432 Z" fill="#2b6cb0"/>
-<text x="52" y="422" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">refunds</text>
-<rect x="48" y="441" width="26" height="15" rx="3" fill="#c99a00"/>
-<text x="61" y="452.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
-<text x="80" y="453" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
-<text x="300" y="453" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
-<rect x="41" y="460" width="268" height="24" fill="#f4f8fc"/>
-<rect x="48" y="465" width="26" height="15" rx="3" fill="#2f855a"/>
-<text x="61" y="476.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">FK</text>
-<text x="80" y="477" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">order_item_id</text>
-<text x="300" y="477" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
-<text x="80" y="501" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">amount</text>
-<text x="300" y="501" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
-<rect x="41" y="508" width="268" height="24" fill="#f4f8fc"/>
-<text x="80" y="525" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">reason</text>
-<text x="300" y="525" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(500)</text>
-<text x="80" y="549" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">refunded_at</text>
-<text x="300" y="549" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
-<rect x="41" y="556" width="268" height="24" fill="#f4f8fc"/>
-<text x="80" y="573" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">payment_ref</text>
-<text x="300" y="573" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(40)</text>
-<rect x="360" y="720" width="270" height="184" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
-<path d="M360,752 L360,726 Q360,720 366,720 L624,720 Q630,720 630,726 L630,752 Z" fill="#2b6cb0"/>
-<text x="372" y="742" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">orders</text>
-<rect x="368" y="761" width="26" height="15" rx="3" fill="#c99a00"/>
-<text x="381" y="772.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
-<text x="400" y="773" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
-<text x="620" y="773" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
-<rect x="361" y="780" width="268" height="24" fill="#f4f8fc"/>
-<rect x="368" y="785" width="26" height="15" rx="3" fill="#2f855a"/>
-<text x="381" y="796.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">FK</text>
-<text x="400" y="797" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">user_id</text>
-<text x="620" y="797" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
-<text x="400" y="821" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">ordered_at</text>
-<text x="620" y="821" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
-<rect x="361" y="828" width="268" height="24" fill="#f4f8fc"/>
-<text x="400" y="845" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">total_amount</text>
-<text x="620" y="845" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
-<text x="400" y="869" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">bank_account_no</text>
-<text x="620" y="869" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(20)</text>
-<rect x="361" y="876" width="268" height="24" fill="#f4f8fc"/>
-<text x="400" y="893" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">payment_ref</text>
-<text x="620" y="893" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(40)</text>
-<rect x="40" y="720" width="270" height="136" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.6"/>
-<path d="M40,752 L40,726 Q40,720 46,720 L304,720 Q310,720 310,726 L310,752 Z" fill="#888888"/>
-<text x="52" y="742" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">bank_accounts</text>
-<rect x="48" y="761" width="26" height="15" rx="3" fill="#c99a00"/>
-<text x="61" y="772.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
-<text x="80" y="773" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
-<text x="300" y="773" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
-<rect x="41" y="780" width="268" height="24" fill="#f4f8fc"/>
-<rect x="48" y="785" width="26" height="15" rx="3" fill="#805ad5"/>
-<text x="61" y="796.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">UQ</text>
-<text x="80" y="797" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">account_no</text>
-<text x="300" y="797" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(20)</text>
-<text x="80" y="821" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">owner_name</text>
-<text x="300" y="821" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(100)</text>
-<rect x="41" y="828" width="268" height="24" fill="#f4f8fc"/>
-<text x="80" y="845" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">balance</text>
-<text x="300" y="845" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
-<text x="40" y="874" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">ธนาคารจำลอง (ระบบภายนอก) ไม่มี FK</text>
+<rect x="40" y="440" width="270" height="184" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+<path d="M40,472 L40,446 Q40,440 46,440 L304,440 Q310,440 310,446 L310,472 Z" fill="#2b6cb0"/>
+<text x="52" y="462" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">refunds</text>
+<rect x="48" y="481" width="26" height="15" rx="3" fill="#c99a00"/>
+<text x="61" y="492.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
+<text x="80" y="493" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
+<text x="300" y="493" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<rect x="41" y="500" width="268" height="24" fill="#f4f8fc"/>
+<rect x="48" y="505" width="26" height="15" rx="3" fill="#2f855a"/>
+<text x="61" y="516.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">FK</text>
+<text x="80" y="517" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">order_item_id</text>
+<text x="300" y="517" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<text x="80" y="541" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">amount</text>
+<text x="300" y="541" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
+<rect x="41" y="548" width="268" height="24" fill="#f4f8fc"/>
+<text x="80" y="565" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">reason</text>
+<text x="300" y="565" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(500)</text>
+<text x="80" y="589" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">refunded_at</text>
+<text x="300" y="589" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
+<rect x="41" y="596" width="268" height="24" fill="#f4f8fc"/>
+<text x="80" y="613" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">payment_ref</text>
+<text x="300" y="613" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(40)</text>
+<rect x="360" y="740" width="270" height="184" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+<path d="M360,772 L360,746 Q360,740 366,740 L624,740 Q630,740 630,746 L630,772 Z" fill="#2b6cb0"/>
+<text x="372" y="762" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">orders</text>
+<rect x="368" y="781" width="26" height="15" rx="3" fill="#c99a00"/>
+<text x="381" y="792.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
+<text x="400" y="793" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
+<text x="620" y="793" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<rect x="361" y="800" width="268" height="24" fill="#f4f8fc"/>
+<rect x="368" y="805" width="26" height="15" rx="3" fill="#2f855a"/>
+<text x="381" y="816.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">FK</text>
+<text x="400" y="817" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">user_id</text>
+<text x="620" y="817" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<text x="400" y="841" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">ordered_at</text>
+<text x="620" y="841" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">timestamp</text>
+<rect x="361" y="848" width="268" height="24" fill="#f4f8fc"/>
+<text x="400" y="865" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">total_amount</text>
+<text x="620" y="865" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
+<text x="400" y="889" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">bank_account_no</text>
+<text x="620" y="889" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(20)</text>
+<rect x="361" y="896" width="268" height="24" fill="#f4f8fc"/>
+<text x="400" y="913" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">payment_ref</text>
+<text x="620" y="913" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(40)</text>
+<rect x="40" y="740" width="270" height="136" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.6"/>
+<path d="M40,772 L40,746 Q40,740 46,740 L304,740 Q310,740 310,746 L310,772 Z" fill="#888888"/>
+<text x="52" y="762" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="start" font-style="normal">bank_accounts</text>
+<rect x="48" y="781" width="26" height="15" rx="3" fill="#c99a00"/>
+<text x="61" y="792.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">PK</text>
+<text x="80" y="793" font-size="13" font-weight="bold" fill="#222" text-anchor="start" font-style="normal">id</text>
+<text x="300" y="793" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">integer</text>
+<rect x="41" y="800" width="268" height="24" fill="#f4f8fc"/>
+<rect x="48" y="805" width="26" height="15" rx="3" fill="#805ad5"/>
+<text x="61" y="816.5" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-style="normal">UQ</text>
+<text x="80" y="817" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">account_no</text>
+<text x="300" y="817" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(20)</text>
+<text x="80" y="841" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">owner_name</text>
+<text x="300" y="841" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">varchar(100)</text>
+<rect x="41" y="848" width="268" height="24" fill="#f4f8fc"/>
+<text x="80" y="865" font-size="13" font-weight="normal" fill="#222" text-anchor="start" font-style="normal">balance</text>
+<text x="300" y="865" font-size="12" font-weight="normal" fill="#777" text-anchor="end" font-style="normal">money</text>
+<text x="40" y="894" font-size="12" font-weight="normal" fill="#666" text-anchor="start" font-style="italic">ธนาคารจำลอง (ระบบภายนอก) ไม่มี FK</text>
 <polyline points="310,138.0 360,162.0" fill="none" stroke="#444" stroke-width="1.5"/>
 <line x1="320.67403300042434" y1="134.24966408093198" x2="313.75033591906805" y2="148.67403300042437" stroke="#444" stroke-width="1.5"/>
 <line x1="326.08317134523395" y1="136.8460504864406" x2="319.15947426387766" y2="151.27041940593298" stroke="#444" stroke-width="1.5"/>
@@ -246,9 +270,9 @@
 <line x1="965.3252205635384" y1="467.4024338309385" x2="950.0" y2="472.0" stroke="#444" stroke-width="1.5"/>
 <line x1="965.3252205635384" y1="467.4024338309385" x2="947.4138690299029" y2="463.37956343300965" stroke="#444" stroke-width="1.5"/>
 <line x1="966.8577426198923" y1="458.5904320069039" x2="971.4553087889539" y2="473.9156525704423" stroke="#444" stroke-width="1.5"/>
-<polyline points="870,298 870,400" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="878.0" y1="306.0" x2="862.0" y2="306.0" stroke="#444" stroke-width="1.5"/>
-<line x1="878.0" y1="312.0" x2="862.0" y2="312.0" stroke="#444" stroke-width="1.5"/>
+<polyline points="870,322 870,400" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="878.0" y1="330.0" x2="862.0" y2="330.0" stroke="#444" stroke-width="1.5"/>
+<line x1="878.0" y1="336.0" x2="862.0" y2="336.0" stroke="#444" stroke-width="1.5"/>
 <line x1="870.0" y1="384.0" x2="879.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
 <line x1="870.0" y1="384.0" x2="870.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
 <line x1="870.0" y1="384.0" x2="861.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
@@ -258,55 +282,70 @@
 <line x1="644.5565010583213" y1="454.9360130434634" x2="631.4145816075485" y2="464.0623459953889" stroke="#444" stroke-width="1.5"/>
 <line x1="668.8658737986509" y1="517.9922067505763" x2="682.0077932494237" y2="508.86587379865085" stroke="#444" stroke-width="1.5"/>
 <circle cx="668.5920838100931" cy="503.5726006865341" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
-<polyline points="720,298 720,350 560,350 560,400" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="728.0" y1="306.0" x2="712.0" y2="306.0" stroke="#444" stroke-width="1.5"/>
-<line x1="728.0" y1="312.0" x2="712.0" y2="312.0" stroke="#444" stroke-width="1.5"/>
+<polyline points="720,322 720,370 560,370 560,400" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="728.0" y1="330.0" x2="712.0" y2="330.0" stroke="#444" stroke-width="1.5"/>
+<line x1="728.0" y1="336.0" x2="712.0" y2="336.0" stroke="#444" stroke-width="1.5"/>
 <line x1="560.0" y1="384.0" x2="569.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
 <line x1="560.0" y1="384.0" x2="560.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
 <line x1="560.0" y1="384.0" x2="551.0" y2="400.0" stroke="#444" stroke-width="1.5"/>
 <line x1="552.0" y1="380.0" x2="568.0" y2="380.0" stroke="#444" stroke-width="1.5"/>
-<polyline points="360,448.0 310,472.0" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="356.24966408093195" y1="458.67403300042434" x2="349.32596699957566" y2="444.24966408093195" stroke="#444" stroke-width="1.5"/>
-<line x1="350.84052573612234" y1="461.270419405933" x2="343.91682865476605" y2="446.8460504864406" stroke="#444" stroke-width="1.5"/>
-<line x1="313.75033591906805" y1="461.32596699957566" x2="320.67403300042434" y2="475.75033591906805" stroke="#444" stroke-width="1.5"/>
-<circle cx="328.03046114936546" cy="463.3453786483046" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
-<polyline points="495,720 495,560" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="487.0" y1="712.0" x2="503.0" y2="712.0" stroke="#444" stroke-width="1.5"/>
-<line x1="487.0" y1="706.0" x2="503.0" y2="706.0" stroke="#444" stroke-width="1.5"/>
+<polyline points="360,448.0 310,512.0" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="361.37904265401795" y1="459.229347325575" x2="348.770652674425" y2="449.37904265401795" stroke="#444" stroke-width="1.5"/>
+<line x1="357.6851784021841" y1="463.9574935679224" x2="345.0767884225911" y2="454.10718889636536" stroke="#444" stroke-width="1.5"/>
+<line x1="308.62095734598205" y1="500.770652674425" x2="321.229347325575" y2="510.62095734598205" stroke="#444" stroke-width="1.5"/>
+<circle cx="322.3128808394463" cy="496.23951252550876" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+<polyline points="495,740 495,560" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="487.0" y1="732.0" x2="503.0" y2="732.0" stroke="#444" stroke-width="1.5"/>
+<line x1="487.0" y1="726.0" x2="503.0" y2="726.0" stroke="#444" stroke-width="1.5"/>
 <line x1="495.0" y1="576.0" x2="486.0" y2="560.0" stroke="#444" stroke-width="1.5"/>
 <line x1="495.0" y1="576.0" x2="495.0" y2="560.0" stroke="#444" stroke-width="1.5"/>
 <line x1="495.0" y1="576.0" x2="504.0" y2="560.0" stroke="#444" stroke-width="1.5"/>
 <line x1="503.0" y1="580.0" x2="487.0" y2="580.0" stroke="#444" stroke-width="1.5"/>
-<polyline points="1165,584 1165,792.0 630,792.0" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="1173.0" y1="592.0" x2="1157.0" y2="592.0" stroke="#444" stroke-width="1.5"/>
-<line x1="1173.0" y1="598.0" x2="1157.0" y2="598.0" stroke="#444" stroke-width="1.5"/>
-<line x1="646.0" y1="792.0" x2="630.0" y2="801.0" stroke="#444" stroke-width="1.5"/>
-<line x1="646.0" y1="792.0" x2="630.0" y2="792.0" stroke="#444" stroke-width="1.5"/>
-<line x1="646.0" y1="792.0" x2="630.0" y2="783.0" stroke="#444" stroke-width="1.5"/>
-<line x1="650.0" y1="784.0" x2="650.0" y2="800.0" stroke="#444" stroke-width="1.5"/>
-<rect x="760" y="870" width="540" height="100" rx="6" fill="#fafafa" stroke="#ccc"/>
-<text x="772" y="890" font-size="12" font-weight="bold" fill="#555" text-anchor="start" font-style="normal">Legend</text>
-<polyline points="780,915 880,915" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="788.0" y1="907.0" x2="788.0" y2="923.0" stroke="#444" stroke-width="1.5"/>
-<line x1="794.0" y1="907.0" x2="794.0" y2="923.0" stroke="#444" stroke-width="1.5"/>
-<line x1="864.0" y1="915.0" x2="880.0" y2="906.0" stroke="#444" stroke-width="1.5"/>
-<line x1="864.0" y1="915.0" x2="880.0" y2="915.0" stroke="#444" stroke-width="1.5"/>
-<line x1="864.0" y1="915.0" x2="880.0" y2="924.0" stroke="#444" stroke-width="1.5"/>
-<line x1="860.0" y1="923.0" x2="860.0" y2="907.0" stroke="#444" stroke-width="1.5"/>
-<text x="890" y="919" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">one-to-many (1 : *)</text>
-<polyline points="780,948 880,948" fill="none" stroke="#444" stroke-width="1.5"/>
-<line x1="788.0" y1="940.0" x2="788.0" y2="956.0" stroke="#444" stroke-width="1.5"/>
-<line x1="794.0" y1="940.0" x2="794.0" y2="956.0" stroke="#444" stroke-width="1.5"/>
-<line x1="872.0" y1="956.0" x2="872.0" y2="940.0" stroke="#444" stroke-width="1.5"/>
-<circle cx="860.0" cy="948.0" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
-<text x="890" y="952" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">one-to-zero-or-one (1 : 0..1)</text>
-<rect x="1140" y="904" width="26" height="15" rx="3" fill="#c99a00"/>
-<text x="1153" y="915.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">PK</text>
-<text x="1174" y="916" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Primary Key</text>
-<rect x="1140" y="926" width="26" height="15" rx="3" fill="#2f855a"/>
-<text x="1153" y="937.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">FK</text>
-<text x="1174" y="938" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Foreign Key</text>
-<rect x="1140" y="948" width="26" height="15" rx="3" fill="#805ad5"/>
-<text x="1153" y="959.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">UQ</text>
-<text x="1174" y="960" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Unique</text>
+<polyline points="1265,608 1265,812.0 630,812.0" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="1273.0" y1="616.0" x2="1257.0" y2="616.0" stroke="#444" stroke-width="1.5"/>
+<line x1="1273.0" y1="622.0" x2="1257.0" y2="622.0" stroke="#444" stroke-width="1.5"/>
+<line x1="646.0" y1="812.0" x2="630.0" y2="821.0" stroke="#444" stroke-width="1.5"/>
+<line x1="646.0" y1="812.0" x2="630.0" y2="812.0" stroke="#444" stroke-width="1.5"/>
+<line x1="646.0" y1="812.0" x2="630.0" y2="803.0" stroke="#444" stroke-width="1.5"/>
+<line x1="650.0" y1="804.0" x2="650.0" y2="820.0" stroke="#444" stroke-width="1.5"/>
+<polyline points="1090,400 1090,306.0 950,306.0" fill="none" stroke="#2f855a" stroke-width="1.5"/>
+<line x1="1082.0" y1="392.0" x2="1098.0" y2="392.0" stroke="#444" stroke-width="1.5"/>
+<circle cx="1090.0" cy="380.0" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+<line x1="966.0" y1="306.0" x2="950.0" y2="315.0" stroke="#444" stroke-width="1.5"/>
+<line x1="966.0" y1="306.0" x2="950.0" y2="306.0" stroke="#444" stroke-width="1.5"/>
+<line x1="966.0" y1="306.0" x2="950.0" y2="297.0" stroke="#444" stroke-width="1.5"/>
+<line x1="970.0" y1="298.0" x2="970.0" y2="314.0" stroke="#444" stroke-width="1.5"/>
+<polyline points="680,330 310,330" fill="none" stroke="#2f855a" stroke-width="1.5"/>
+<line x1="672.0" y1="338.0" x2="672.0" y2="322.0" stroke="#444" stroke-width="1.5"/>
+<line x1="666.0" y1="338.0" x2="666.0" y2="322.0" stroke="#444" stroke-width="1.5"/>
+<line x1="318.0" y1="322.0" x2="318.0" y2="338.0" stroke="#444" stroke-width="1.5"/>
+<circle cx="330.0" cy="330.0" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+<rect x="760" y="890" width="540" height="110" rx="6" fill="#fafafa" stroke="#ccc"/>
+<text x="772" y="910" font-size="12" font-weight="bold" fill="#555" text-anchor="start" font-style="normal">Legend  (สีเขียว = ส่วนที่เพิ่มสำหรับนักพัฒนาเกม)</text>
+<polyline points="780,935 880,935" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="788.0" y1="927.0" x2="788.0" y2="943.0" stroke="#444" stroke-width="1.5"/>
+<line x1="794.0" y1="927.0" x2="794.0" y2="943.0" stroke="#444" stroke-width="1.5"/>
+<line x1="864.0" y1="935.0" x2="880.0" y2="926.0" stroke="#444" stroke-width="1.5"/>
+<line x1="864.0" y1="935.0" x2="880.0" y2="935.0" stroke="#444" stroke-width="1.5"/>
+<line x1="864.0" y1="935.0" x2="880.0" y2="944.0" stroke="#444" stroke-width="1.5"/>
+<line x1="860.0" y1="943.0" x2="860.0" y2="927.0" stroke="#444" stroke-width="1.5"/>
+<text x="890" y="939" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">one-to-many (1 : *)</text>
+<polyline points="780,968 880,968" fill="none" stroke="#444" stroke-width="1.5"/>
+<line x1="788.0" y1="960.0" x2="788.0" y2="976.0" stroke="#444" stroke-width="1.5"/>
+<line x1="794.0" y1="960.0" x2="794.0" y2="976.0" stroke="#444" stroke-width="1.5"/>
+<line x1="872.0" y1="976.0" x2="872.0" y2="960.0" stroke="#444" stroke-width="1.5"/>
+<circle cx="860.0" cy="968.0" r="5.5" fill="#ffffff" stroke="#444" stroke-width="1.5"/>
+<text x="890" y="972" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">one-to-zero-or-one (1 : 0..1)</text>
+<rect x="1120" y="920" width="26" height="15" rx="3" fill="#c99a00"/>
+<text x="1133" y="931.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">PK</text>
+<text x="1154" y="932" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Primary Key</text>
+<rect x="1120" y="939" width="26" height="15" rx="3" fill="#2f855a"/>
+<text x="1133" y="950.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">FK</text>
+<text x="1154" y="951" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Foreign Key</text>
+<rect x="1120" y="958" width="26" height="15" rx="3" fill="#b7791f"/>
+<text x="1133" y="969.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">PK</text>
+<text x="1154" y="970" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">PK ที่เป็น FK ด้วย</text>
+<rect x="1120" y="977" width="26" height="15" rx="3" fill="#805ad5"/>
+<text x="1133" y="988.5" font-size="9.5" font-weight="bold" fill="#fff" text-anchor="middle" font-style="normal">UQ</text>
+<text x="1154" y="989" font-size="12" font-weight="normal" fill="#444" text-anchor="start" font-style="normal">Unique</text>
 </svg>

@@ -21,9 +21,18 @@ public class GameCard : UserControl
     private readonly Label lblPrice = new();
     private readonly Button btnAction = new();
     private bool hovering;
+    private Image? cover;   // รูปปกจาก database (null = วาดปกเอง)
 
     public GameSummaryDto Game { get; }
     public GameOwnership Ownership { get; private set; }
+
+    // โหลดรูปปกจาก server แบบ async (การ์ดแสดงปกที่วาดเองไปก่อน แล้วค่อยเปลี่ยนเป็นรูปจริงเมื่อโหลดเสร็จ)
+    public async Task LoadCoverAsync()
+    {
+        cover = await GameImageCache.GetAsync(Game.Id, Game.ImageUpdatedAt);
+        if (cover != null && !IsDisposed)
+            Invalidate();
+    }
 
     // ผู้ใช้กดที่การ์ด -> เปิดรายละเอียดเกม
     public event EventHandler? OpenRequested;
@@ -108,7 +117,7 @@ public class GameCard : UserControl
     protected override void OnPaint(PaintEventArgs e)
     {
         base.OnPaint(e);
-        CoverPainter.Paint(e.Graphics, new Rectangle(0, 0, Width, CoverHeight), Game.Title, Game.Genres);
+        CoverPainter.Paint(e.Graphics, new Rectangle(0, 0, Width, CoverHeight), Game.Title, Game.Genres, cover);
 
         if (Ownership == GameOwnership.Owned)
         {

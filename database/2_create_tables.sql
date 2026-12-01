@@ -10,6 +10,7 @@
 --  * ชื่อ table/column เป็น snake_case เพื่อให้ EF แปลงเป็น PascalCase ได้
 --  * เงินใช้ type money (เก็บทศนิยมฐานสิบ ไม่ใช่ floating point)
 --  * ทุก column เป็น atomic, ความสัมพันธ์ many-to-many (games <-> genres) ใช้ table กลาง game_genres
+--  * รูปปกเกมเก็บใน PostgreSQL เป็น type bytea (ข้อมูล binary) แยกไว้ใน table game_images
 -- =====================================================================
 
 -- ให้ table ที่สร้างเป็นของ gamestore_app (กรณี login ด้วย postgres)
@@ -17,16 +18,18 @@ SET ROLE gamestore_app;
 
 ------------------DROP TABLES (สำหรับ reset)---------------------
 DROP TABLE IF EXISTS refunds, library_items, order_items, orders,
-                     cart_items, game_genres, games, genres, users,
+                     cart_items, game_images, game_genres, games, genres, users,
                      bank_accounts CASCADE;
 
 ------------------CREATE TABLES---------------------------------
+-- role : 0 = Customer (ลูกค้า), 1 = Developer (นักพัฒนาเกม ลงขายเกมได้)
 CREATE TABLE "users" (
   "id" INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   "username" varchar(50) NOT NULL UNIQUE,
   "password_hash" varchar(200) NOT NULL,
   "display_name" varchar(100) NOT NULL,
   "email" varchar(100) NOT NULL,
+  "role" integer NOT NULL DEFAULT 0,
   "created_at" timestamp NOT NULL DEFAULT LOCALTIMESTAMP
 );
 
@@ -35,6 +38,10 @@ CREATE TABLE "genres" (
   "name" varchar(50) NOT NULL UNIQUE
 );
 
+-- developer         : ชื่อสตูดิโอที่แสดงในร้าน
+-- developer_user_id : บัญชีนักพัฒนาที่เป็นเจ้าของเกม (NULL = เกมที่ร้านลงไว้เองตอนเริ่มระบบ)
+-- is_active         : true = วางขาย, false = ซ่อนจากร้าน
+--                     (ไม่ใส่ DEFAULT เพราะ EF จะส่งค่า false ไม่ไปถ้ามี default เป็น true)
 CREATE TABLE "games" (
   "id" INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   "title" varchar(150) NOT NULL,
@@ -42,7 +49,17 @@ CREATE TABLE "games" (
   "description" varchar(2000) NOT NULL DEFAULT '',
   "price" money NOT NULL,
   "release_date" date NOT NULL,
-  "is_active" boolean NOT NULL DEFAULT true
+  "is_active" boolean NOT NULL,
+  "developer_user_id" integer
+);
+
+-- รูปปกเกม (1 เกม มีได้ 1 รูป) เก็บเป็น binary (bytea) ใน database
+-- แยกออกจาก table games เพื่อไม่ให้การ query รายการเกมต้องดึงข้อมูลรูปขนาดใหญ่มาด้วย
+CREATE TABLE "game_images" (
+  "game_id" integer PRIMARY KEY,
+  "content_type" varchar(50) NOT NULL,
+  "data" bytea NOT NULL CHECK (octet_length("data") <= 2097152),
+  "uploaded_at" timestamp NOT NULL
 );
 
 -- table กลางของความสัมพันธ์ many-to-many ระหว่าง games กับ genres
@@ -109,6 +126,9 @@ CREATE TABLE "bank_accounts" (
 );
 
 ------------------FOREIGN KEYS----------------------------------
+ALTER TABLE "games" ADD FOREIGN KEY ("developer_user_id") REFERENCES "users" ("id") DEFERRABLE INITIALLY IMMEDIATE;
+ALTER TABLE "game_images" ADD FOREIGN KEY ("game_id") REFERENCES "games" ("id") DEFERRABLE INITIALLY IMMEDIATE;
+
 ALTER TABLE "game_genres" ADD FOREIGN KEY ("game_id") REFERENCES "games" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 ALTER TABLE "game_genres" ADD FOREIGN KEY ("genre_id") REFERENCES "genres" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
@@ -127,10 +147,11 @@ ALTER TABLE "library_items" ADD FOREIGN KEY ("order_item_id") REFERENCES "order_
 ALTER TABLE "refunds" ADD FOREIGN KEY ("order_item_id") REFERENCES "order_items" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
 ------------------INSERT Base Tables----------------------------
--- รหัสผ่านของทั้งสอง user คือ pass1234 (เก็บเป็น PBKDF2 hash ไม่เก็บรหัสผ่านจริง)
-INSERT INTO users (username, password_hash, display_name, email) VALUES
-('player1', 'PBKDF2-SHA256$100000$oSGv+WQMD9xepHHPk93Fxw==$HqGyY21Ea7RJAedvNm55z1HNYnhvV9egZN3Ts9So3Go=', 'Somchai Jaidee', 'somchai@example.com'),
-('player2', 'PBKDF2-SHA256$100000$Uz3cFKXS/i9m0j0Ro2bSLw==$1dPPddkl9Kc8gCkreZWR3h7zrrnoeZHkDFs7PDiP+A0=', 'Suda Rakgame', 'suda@example.com');
+-- รหัสผ่านของทุก user คือ pass1234 (เก็บเป็น PBKDF2 hash ไม่เก็บรหัสผ่านจริง)
+INSERT INTO users (username, password_hash, display_name, email, role) VALUES
+('player1', 'PBKDF2-SHA256$100000$oSGv+WQMD9xepHHPk93Fxw==$HqGyY21Ea7RJAedvNm55z1HNYnhvV9egZN3Ts9So3Go=', 'Somchai Jaidee', 'somchai@example.com', 0),   -- 1 : Customer
+('player2', 'PBKDF2-SHA256$100000$Uz3cFKXS/i9m0j0Ro2bSLw==$1dPPddkl9Kc8gCkreZWR3h7zrrnoeZHkDFs7PDiP+A0=', 'Suda Rakgame', 'suda@example.com', 0),        -- 2 : Customer
+('dev1',    'PBKDF2-SHA256$100000$oXXb28Fqb1aJyk6pm5U0Lw==$FzKa0qDEwS6j7z+tZcBViFCNPbxLNvj3y67P0g/ekq0=', 'Ironclad Games', 'dev@ironclad.example', 1); -- 3 : Developer
 
 INSERT INTO genres VALUES
 (1, 'Action'),
@@ -146,7 +167,7 @@ INSERT INTO genres VALUES
 
 INSERT INTO games (title, developer, description, price, release_date, is_active) VALUES
 ('Starfall Odyssey',  'Nebula Forge Studio', 'ผจญภัยข้ามกาแล็กซีในโลกเปิดขนาดใหญ่ สร้างยานและทีมของคุณเอง', 1290, '2025-03-14', true),  -- 1
-('Kingdoms of Ash',   'Ironclad Games',      'วางแผนสร้างอาณาจักรจากเถ้าถ่าน บริหารทรัพยากรและทำสงครามแบบ turn-based', 990, '2024-10-02', true), -- 2
+('Kingdoms of Ash',   'Ironclad Games',      'วางแผนสร้างอาณาจักรจากเถ้าถ่าน บริหารทรัพยากรและทำสงครามแบบ turn-based', 990, '2024-10-02', true), -- 2 (ของ dev1)
 ('Neon Rush',         'Pixel Pulse',         'แข่งรถความเร็วสูงในเมืองแสงนีออน พร้อมดนตรี synthwave', 459, '2025-06-20', true),                 -- 3
 ('Farmstead Days',    'Cozy Corner',         'ปลูกผัก เลี้ยงสัตว์ และใช้ชีวิตชิล ๆ ในหมู่บ้านชนบท', 349, '2023-11-11', true),                   -- 4
 ('The Silent Ward',   'Dark Lantern',        'สยองขวัญเอาชีวิตรอดในโรงพยาบาลร้างกลางดึก', 599, '2024-10-31', true),                            -- 5
@@ -160,8 +181,11 @@ INSERT INTO games (title, developer, description, price, release_date, is_active
 ('Drift Kings',       'Turbo Labs',          'ดริฟต์บนภูเขาและสนามแข่ง แต่งรถได้ละเอียด', 529, '2024-12-12', true),                            -- 13
 ('Echoes Below',      'Hollow Point',        'สำรวจถ้ำมืดที่มีเสียงสะท้อนเป็นเบาะแสเดียว', 459, '2025-02-28', true),                           -- 14
 ('Legends of Siam',   'Golden Naga',         'RPG ย้อนยุคอยุธยา ต่อสู้กับอสูรในตำนานไทย', 1090, '2025-10-15', true),                           -- 15
-('Tactics Arena',     'Ironclad Games',      'วางแผนจัดทีมฮีโร่ประลองบนกระดานแบบ PvP', 299, '2024-06-01', true),                               -- 16
+('Tactics Arena',     'Ironclad Games',      'วางแผนจัดทีมฮีโร่ประลองบนกระดานแบบ PvP', 299, '2024-06-01', true),                               -- 16 (ของ dev1)
 ('Retro Racer',       'Old School Inc.',     'เกมแข่งรถยุค 90 (ถอดออกจากร้านแล้ว)', 99, '2010-01-01', false);                                  -- 17
+
+-- เกมของ Ironclad Games เป็นของบัญชีนักพัฒนา dev1 (user id 3) -> dev1 แก้ไข/ใส่รูปเกมเหล่านี้ได้
+UPDATE games SET developer_user_id = 3 WHERE id IN (2, 16);
 
 INSERT INTO game_genres (game_id, genre_id) VALUES
 (1, 1), (1, 2), (1, 3),

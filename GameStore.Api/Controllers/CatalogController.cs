@@ -40,4 +40,17 @@ public class CatalogController : ControllerBase
     {
         return await catalog.GetGameAsync(gameId);
     }
+
+    // GET /api/v1/games/3/image      รูปปกเกม (ตอบเป็นไฟล์รูป image/png หรือ image/jpeg ไม่ใช่ JSON)
+    // ส่ง header Last-Modified ไปด้วย ถ้า client ถามซ้ำพร้อม If-Modified-Since และรูปไม่เปลี่ยน
+    // server จะตอบ 304 Not Modified โดยไม่ส่งรูปซ้ำ (ประหยัด bandwidth)
+    [HttpGet("games/{gameId:int}/image")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status304NotModified)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetGameImage(int gameId)
+    {
+        GameImageFile image = await catalog.GetGameImageAsync(gameId);
+        return File(image.Data, image.ContentType, new DateTimeOffset(image.UploadedAt), entityTag: null!);
+    }
 }
