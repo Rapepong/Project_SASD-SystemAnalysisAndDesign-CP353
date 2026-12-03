@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปเตรียม Present – Online Game Store</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --ink:#151A2D; --soft:#46506A; --line:#D9D5CA; --accent:#B8501A; --bg2:#F4F2EC; --blue:#2560C4; --say:#EEF4FF; --warn:#FBEBDD; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Leelawadee UI', 'Leelawadee', Tahoma, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 15pt; margin: 18px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); color: var(--ink); }
+  h2.part { page-break-before: always; font-size: 17pt; color: var(--accent); border-bottom: 3px solid var(--accent); }
+  h3 { font-size: 12pt; margin: 14px 0 6px; color: var(--ink); }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin-bottom: 2px; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 9.5pt; background: #EFECE4; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: #151A2D; color: #E6E9F2; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; margin: 6px 0 8px; page-break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #E7E3D8; }
+  tr { page-break-inside: avoid; }
+  h3 { page-break-after: avoid; }
+  table.keep { page-break-inside: avoid; }
+  td code { word-break: break-all; }
+  .sub { color: var(--soft); font-size: 11pt; }
+  .cover { border-left: 6px solid var(--accent); padding: 6px 0 6px 14px; margin-bottom: 12px; }
+  .toc { background: var(--bg2); border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+  .say { background: var(--say); border-left: 4px solid var(--blue); border-radius: 4px; padding: 6px 10px; margin: 6px 0; page-break-inside: avoid; }
+  .say b.step { color: var(--blue); }
+  .warn { background: var(--warn); border-left: 4px solid var(--accent); border-radius: 4px; padding: 6px 10px; margin: 6px 0; page-break-inside: avoid; }
+  .qa { margin: 6px 0 8px; page-break-inside: avoid; }
+  .qa .q { font-weight: 700; }
+  .qa .a { padding-left: 14px; border-left: 3px solid var(--line); }
+  img.diagram { width: 100%; border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; }
+  .m { display: inline-block; min-width: 50px; text-align: center; font-family: Consolas, monospace; font-weight: 700; font-size: 8.5pt; color: #fff; border-radius: 3px; padding: 0 4px; }
+  .GET { background: #2560C4; } .POST { background: #B8501A; } .PUT { background: #6D45C0; } .DELETE { background: #B32638; }
+  td.url { font-family: Consolas, monospace; font-size: 9pt; }
+  .two { display: flex; gap: 12px; } .two > div { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>สรุปเตรียม Present: Online Game Store (OGS)</h1>
+  <p class="sub">CP353 System Analysis and Design · โจทย์ B · Present ศุกร์ 4 ธ.ค. 2026 13:00</p>
+</div>
+
+<div class="toc">
+  <b>เนื้อหา</b>
+  <ol>
+    <li><b>Container Diagram</b>: อธิบายภาพ คำศัพท์ C4 และสคริปต์สำหรับพูด</li>
+    <li><b>คำถามที่อาจโดนถามเรื่อง Container Diagram</b> พร้อมแนวตอบ</li>
+    <li><b>สรุปความรู้ทั้งหมด</b>: 3-Tier, REST, Database, เงินและความปลอดภัย, Refund, รูปปก, โค้ด</li>
+    <li><b>รายการ URL ของ REST API ครบ 24 ตัว</b> พร้อมตัวอย่าง</li>
+    <li><b>สิ่งที่ควรรู้เพิ่ม</b>: การตัดสินใจทางสถาปัตยกรรม ตัวเลขที่ต้องจำ และข้อจำกัดของระบบ</li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2>1. Container Diagram (C4 Model Level 2)</h2>
+
+<img class="diagram" src="../diagrams/png/c4-2-container.png" alt="Container Diagram">
+
+<h3>1.1 C4 Model คืออะไร</h3>
+<p>C4 คือวิธีวาด diagram สถาปัตยกรรมซอฟต์แวร์แบบซูมเข้าทีละระดับ มี 4 ระดับ คล้ายการซูม Google Maps:</p>
+<table>
+  <tr><th style="width:16%">Level</th><th style="width:22%">ชื่อ</th><th>เห็นอะไร</th></tr>
+  <tr><td>1</td><td>System Context</td><td>ระบบ OGS เป็นกล่องเดียว มีใครใช้ และคุยกับระบบภายนอกอะไรบ้าง (Bank)</td></tr>
+  <tr><td><b>2 (หน้านี้)</b></td><td><b>Container</b></td><td><b>เปิดกล่อง OGS ดูว่าข้างในมีโปรแกรมอะไรรันอยู่บ้าง และคุยกันด้วยเทคโนโลยีอะไร</b></td></tr>
+  <tr><td>3</td><td>Component</td><td>เปิดกล่อง API ดูข้างใน (Controllers, Services, Rules, DataAccess)</td></tr>
+  <tr><td>4</td><td>Code</td><td>class diagram ของโค้ด (ส่วนชำระเงินและคืนเงิน)</td></tr>
+</table>
+
+<h3>1.2 คำศัพท์ในภาพ (ต้องพูดให้ถูก)</h3>
+<table>
+  <tr><th style="width:24%">คำศัพท์</th><th style="width:30%">ในภาพคือ</th><th>ความหมาย</th></tr>
+  <tr><td><b>Person</b></td><td>Customer (สีน้ำเงินเข้ม), Developer (สีเขียว)</td><td>คนที่ใช้ระบบ ใน Use Case Diagram เรียกว่า <b>Actor</b> ส่วนใน C4 เรียกว่า <b>Person</b> ความหมายเดียวกัน</td></tr>
+  <tr><td><b>Software System</b></td><td>Online Game Store (OGS)</td><td>ระบบทั้งหมดที่เราสร้าง</td></tr>
+  <tr><td><b>System Boundary</b></td><td>กรอบเส้นประใหญ่</td><td>ขอบเขตของระบบเรา ของที่อยู่ในกรอบเป็นของเราและเราควบคุมเอง</td></tr>
+  <tr><td><b>Container</b></td><td>Game Store Client, Game Store API, Database</td><td>หน่วยที่ <b>รันหรือ deploy แยกกันได้</b> (โปรแกรม 1 ตัว หรือ database 1 ตัว)<br>⚠️ <b>ไม่ใช่ Docker container</b> เป็นคำเดียวกันแต่คนละความหมาย</td></tr>
+  <tr><td><b>External System</b><br>(External Software System)</td><td>Bank System (กล่องสีเทา นอกกรอบ)</td><td>ระบบภายนอกที่ <b>ไม่ใช่ของเรา</b> แต่ระบบเราต้องไปเรียกใช้ คำที่ใช้ได้: "ระบบภายนอก" หรือ "External System"<br>ใน Use Case เรียก Bank ว่า <b>Secondary Actor</b> (หรือ Supporting Actor) คือ actor ที่ระบบเราไปเรียกใช้ ไม่ได้เป็นคนเริ่มใช้งานระบบ</td></tr>
+  <tr><td><b>Relationship</b></td><td>ลูกศรเส้นประ</td><td>ใครเรียกใคร หัวลูกศรชี้จาก <b>ผู้เรียก</b> ไปหา <b>ผู้ถูกเรียก</b> บนเส้นเขียนว่าทำอะไร และ [เทคโนโลยี] เช่น <code>[JSON/HTTP]</code></td></tr>
+  <tr><td><b>Technology</b></td><td>ข้อความใน [ ] ใต้ชื่อกล่อง</td><td>เช่น <code>[Container: C# WinForms, .NET 10]</code> บอกว่าแต่ละ container สร้างด้วยอะไร</td></tr>
+  <tr><td><b>Legend</b></td><td>กล่องซ้ายล่าง</td><td>คำอธิบายสัญลักษณ์ (Person, Container, Database, System Boundary)</td></tr>
+  <tr><td><b>Tier</b></td><td>หัวข้อสีน้ำเงินด้านบน</td><td>Client Tier / Server Tier (Application Server) / Database Tier คือแบ่งตาม <b>การรันจริง</b> (physical)</td></tr>
+  <tr><td><b>Layer</b></td><td>ข้อความใต้กล่อง</td><td>Presentation Layer / Domain Layer + Data Access Layer / Data Source คือแบ่งตาม <b>หน้าที่ของโค้ด</b> (logical)</td></tr>
+</table>
+
+<h3>1.3 ตรวจความเข้าใจ (สิ่งที่ถามมา)</h3>
+<table>
+  <tr><th style="width:42%">ที่เข้าใจ</th><th style="width:10%">ถูกไหม</th><th>หมายเหตุ</th></tr>
+  <tr><td>Client ต่อ DB ตรงไม่ได้ ต้องผ่าน Server ก่อน</td><td>✅ ถูก</td><td>ในภาพไม่มีลูกศรจาก Client ไป Database เลย ทุกอย่างวิ่งผ่าน Game Store API</td></tr>
+  <tr><td>Bank เป็นตัวภายนอก</td><td>✅ ถูก</td><td>เรียกว่า <b>External System</b> (ใน C4) หรือ <b>Secondary Actor</b> (ใน Use Case)</td></tr>
+  <tr><td>Bank มา connect กับ Server เพื่อหักเงิน</td><td>⚠️ กลับทิศ</td><td><b>Server เป็นฝ่ายเรียกไปหา Bank</b> (ลูกศรชี้จาก API ลงไป Bank) Server สั่งให้ Bank ตัดเงินหรือคืนเงินผ่าน interface <code>IBankGateway</code> ส่วน Bank ไม่ได้เรียกเข้ามาเอง ควรพูดว่า "Server ส่งคำขอตัดเงินไปที่ธนาคาร"</td></tr>
+  <tr><td>Server ใช้ check Business Rule</td><td>✅ ถูก</td><td>กฎทั้งหมดอยู่ใน Domain Layer ของ API เช่น คืนเงินภายใน 14 วันและเล่นไม่ถึง 2 ชม., ตัดเงินห้ามติดลบ, ตรวจรหัสผ่าน, Customer สร้างเกมไม่ได้</td></tr>
+  <tr><td>ไม่ได้ทำแบบ Peer-to-Peer</td><td>✅ ถูก</td><td>เป็น <b>Client-Server</b> เพราะราคาและการซื้อต้องมี <b>แหล่งความจริงเดียว (single source of truth)</b> คือ Server ถ้าเป็น P2P แต่ละเครื่องแก้ราคาหรือ Game List เองได้ ป้องกันการโกงไม่ได้</td></tr>
+  <tr><td>Actor คือ Customer และ Developer</td><td>✅ ถูก</td><td>เป็น <b>Primary Actor</b> (คนเริ่มใช้งาน) ส่วน Bank เป็น <b>Secondary Actor</b> ใน C4 ทั้ง 2 คนเรียกว่า <b>Person</b></td></tr>
+</table>
+
+<div class="warn"><b>ข้อควรระวัง (ตอบให้ตรงความจริง):</b> ในภาพ Bank อยู่นอกระบบ แต่ในโค้ดจริงเป็น <b>ธนาคารจำลอง</b> (<code>SimulatedBankGateway</code>) ซึ่งเก็บยอดเงินไว้ในตาราง <code>bank_accounts</code> ของ PostgreSQL ตัวเดียวกัน (ในภาพ ER จึงเป็นกล่องสีเทา) โจทย์บอกให้จำลองการตัดเงินโดยไม่ต้องต่อธนาคารจริง ที่วาดไว้นอกกรอบเพราะในเชิงแนวคิด Bank เป็นระบบภายนอก และโค้ดเรียกผ่าน interface <code>IBankGateway</code> ถ้าเปลี่ยนไปใช้ธนาคารจริง ก็แค่เขียน class ใหม่ แล้วเปลี่ยน 1 บรรทัดใน <code>Program.cs</code> โดยไม่ต้องแก้ Domain Layer</div>
+
+<h3>1.4 สคริปต์สำหรับพูด (ประมาณ 2 นาที ไล่ตามภาพจากซ้ายไปขวาแล้วลงล่าง)</h3>
+
+<div class="say"><b class="step">① เปิด:</b> "หน้านี้คือ Container Diagram ซึ่งเป็น C4 Model ระดับที่ 2 ซูมเข้ามาจาก Level 1 ที่เห็นระบบ OGS เป็นกล่องเดียว ตอนนี้เราเปิดกล่องดูว่าข้างในมีอะไรรันอยู่บ้าง"</div>
+
+<div class="say"><b class="step">② กรอบระบบ:</b> "กรอบเส้นประคือ System Boundary ของ Online Game Store ข้างในมี 3 container ซึ่ง container ใน C4 หมายถึงหน่วยที่รันแยกกันได้ ไม่ใช่ Docker container และ 3 container นี้ก็คือ 3 Tier: Client Tier, Server Tier และ Database Tier"</div>
+
+<div class="say"><b class="step">③ ผู้ใช้:</b> "ผู้ใช้มี 2 แบบ คือ Customer ที่ซื้อเกมและขอคืนเงิน กับ Developer ที่ลงขายเกมและใส่รูปปก ทั้งสองใช้โปรแกรมเดียวกันคือ Game Store Client แต่เห็นเมนูต่างกันตาม role"</div>
+
+<div class="say"><b class="step">④ Client:</b> "Game Store Client เป็นโปรแกรม Desktop เขียนด้วย C# WinForms บน .NET 10 อยู่ใน Presentation Layer มีหน้าที่แสดงผลและเรียก REST API ผ่าน HttpClient อย่างเดียว ไม่มีกฎธุรกิจ และไม่รู้จัก database เลย"</div>
+
+<div class="say"><b class="step">⑤ ลูกศร Client → API:</b> "Client คุยกับ Server ด้วย REST API ผ่าน HTTP ส่งข้อมูลเป็น JSON ยกเว้นตอนอัปโหลดรูปปกจะส่งเป็น multipart"</div>
+
+<div class="say"><b class="step">⑥ API:</b> "Game Store API คือ Server ของเรา เป็น ASP.NET Core 10 Web API ที่ port 5080 ข้างในมีทั้ง Domain Layer ซึ่งเก็บกฎธุรกิจทั้งหมด เช่น คืนเงินได้ภายใน 14 วันและเล่นไม่ถึง 2 ชั่วโมง การตัดเงิน และการตรวจรหัสผ่าน และมี Data Access Layer ที่ใช้ Entity Framework Core"</div>
+
+<div class="say"><b class="step">⑦ ลูกศร API → Database:</b> "API อ่านและเขียน PostgreSQL 18 ผ่าน EF Core ซึ่งส่งคำสั่ง SQL บน TCP ช่วงนี้ไม่ได้ใช้ REST database มี 11 ตาราง เช่น users, games, cart, orders, Game List, refunds และเก็บรูปปกเป็น bytea"</div>
+
+<div class="say"><b class="step">⑧ Bank:</b> "ด้านล่างนอกกรอบคือ Bank System ซึ่งเป็นระบบภายนอก (External System) ไม่ใช่ของเรา ตอนลูกค้าชำระเงินหรือขอคืนเงิน API จะเป็นฝ่ายส่งคำขอตัดเงินหรือคืนเงินไปที่ธนาคารผ่าน interface IBankGateway ในงานนี้เราจำลองธนาคารด้วย SimulatedBankGateway ตามที่โจทย์กำหนด"</div>
+
+<div class="say"><b class="step">⑨ สรุปทำไมออกแบบแบบนี้:</b> "จุดสำคัญของภาพนี้คือ Client ต่อ database ตรงไม่ได้ ต้องผ่าน Server เสมอ ผลคือ (1) connection string ของ database อยู่ที่ Server เท่านั้น ไม่หลุดไปที่ Client (2) กฎเรื่องเงินและการคืนเงินตรวจที่ Server Client จึงโกงไม่ได้ และ (3) รองรับผู้ใช้หลายคนพร้อมกัน ระบบเราจึงเป็นแบบ Client-Server ไม่ใช่ Peer-to-Peer เพราะราคาและการซื้อต้องมีแหล่งความจริงเดียวที่ Server"</div>
+
+<!-- ============================================================ -->
+<h2 class="part">2. คำถามที่อาจโดนถามเรื่อง Container Diagram</h2>
+
+<div class="qa"><p class="q">Q: Container ในภาพคือ Docker container ใช่ไหม</p>
+<p class="a">ไม่ใช่ Container ใน C4 คือ "หน่วยที่รันแยกกันได้" เช่น โปรแกรม Desktop, Web API หรือ database ส่วน Docker เป็นแค่เครื่องมือที่เราใช้รัน API และ DB ตอนติดตั้ง ตัว Client (WinForms) ไม่ได้อยู่ใน Docker แต่ยังนับเป็น container ใน C4</p></div>
+
+<div class="qa"><p class="q">Q: Level 1 กับ Level 2 ต่างกันยังไง</p>
+<p class="a">Level 1 (Context) เห็น OGS เป็นกล่องเดียว มี Customer, Developer และ Bank อยู่รอบ ๆ ส่วน Level 2 (Container) เปิดกล่อง OGS ให้เห็นว่าข้างในมี Client, API และ Database และแต่ละตัวคุยกันด้วยเทคโนโลยีอะไร</p></div>
+
+<div class="qa"><p class="q">Q: ทำไมไม่ให้ Client ต่อ database ตรง ๆ จะได้เร็วกว่า (แบบ 2-Tier)</p>
+<p class="a">ถ้าเป็น 2-Tier ต้องใส่ connection string และรหัสผ่าน DB ไว้ใน Client ทุกเครื่อง ใครแกะโปรแกรมได้ก็แก้ยอดเงินหรือราคาได้ และกฎธุรกิจจะไปอยู่ที่ Client ซึ่งถูกข้ามได้ ระบบเรามีเรื่องเงินและมีผู้ใช้หลายคน จึงเลือก 3-Tier แม้จะช้ากว่านิดหน่อยแต่ปลอดภัยกว่ามาก</p></div>
+
+<div class="qa"><p class="q">Q: Bank อยู่นอกกรอบ แต่จริง ๆ แล้วเชื่อมธนาคารจริงไหม</p>
+<p class="a">ไม่ได้เชื่อม เป็นธนาคารจำลองตามที่โจทย์กำหนด ยอดเงินเก็บอยู่ในตาราง bank_accounts แต่โค้ดเรียกผ่าน interface IBankGateway (Gateway pattern) ถ้าจะต่อธนาคารจริงก็แค่สร้าง class ใหม่ แล้วเปลี่ยน 1 บรรทัดใน Program.cs</p></div>
+
+<div class="qa"><p class="q">Q: ถ้าธนาคารล่ม หรือเงินไม่พอ จะเกิดอะไร</p>
+<p class="a">ถ้าเงินไม่พอ API ตอบ <b>402 Payment Required</b> ถ้าระบบธนาคารล่มตอบ <b>502 Bad Gateway</b> ทั้งสองกรณี transaction จะ rollback ทั้งหมด ไม่มีการสร้าง order และตะกร้ายังอยู่ ลูกค้าจึงไม่เสียเงินโดยไม่ได้เกม</p></div>
+
+<div class="qa"><p class="q">Q: ถ้าเป็นธนาคารจริง การตัดเงินกับการบันทึก order ยังอยู่ใน transaction เดียวกันไหม</p>
+<p class="a">ไม่ได้แล้ว เพราะธนาคารจริงอยู่นอก DB ของเรา ถ้าตัดเงินสำเร็จแต่บันทึก order ล้มเหลว ต้องสั่งคืนเงินชดเชย (compensating refund) ผ่าน <code>bank.RefundAsync(...)</code> ตอนนี้ที่ทำได้ใน transaction เดียวเพราะธนาคารจำลองใช้ DB ตัวเดียวกัน</p></div>
+
+<div class="qa"><p class="q">Q: ทำไม Client กับ Developer ใช้โปรแกรมเดียวกัน</p>
+<p class="a">ทั้งสองแบบ login ผ่านหน้าจอเดียวกัน ระบบดู <code>role</code> ของ user (0 = Customer, 1 = Developer) แล้วจึงแสดงเมนู "จัดการเกม" ให้เฉพาะ Developer ฝั่ง Server ก็ตรวจ role ซ้ำ ถ้า Customer เรียก API ของ Developer จะได้ 403</p></div>
+
+<div class="qa"><p class="q">Q: ลูกศรบอกอะไร ทำไมเขียน [JSON/HTTP] และ [EF Core, SQL/TCP]</p>
+<p class="a">ลูกศรชี้จากผู้เรียกไปหาผู้ถูกเรียก ข้อความใน [ ] คือเทคโนโลยีหรือ protocol ที่ใช้คุยกัน Client กับ API ใช้ HTTP ส่งข้อมูลเป็น JSON ส่วน API กับ DB ใช้ EF Core ส่ง SQL บน TCP ทั้งสองแบบเป็น connection-oriented (TCP) ข้อมูลจึงไม่หายและไม่สลับลำดับ ซึ่งสำคัญมากกับการจ่ายเงิน</p></div>
+
+<div class="qa"><p class="q">Q: ทำไมไม่ทำเป็น Microservice</p>
+<p class="a">เลือกแบบ Monolith (API 1 process, database เดียว) เพราะงานเล็กและทีมเล็ก และการซื้อเกมต้องตัดเงิน สร้าง order และเพิ่ม Game List ให้สำเร็จพร้อมกัน ถ้าแยกเป็นหลาย service จะทำ transaction ข้าม service ได้ยาก แต่ภายในยังแบ่ง layer และโฟลเดอร์ชัดเจน (modular monolith)</p></div>
+
+<div class="qa"><p class="q">Q: ข้อดีของ 3-Tier ที่เขียนในกล่องในภาพคืออะไร</p>
+<p class="a">(1) connection string อยู่ที่ Server เท่านั้น ไม่หลุดไปที่ Client (2) การตรวจรหัสผ่าน กฎคืนเงิน และกฎรูปภาพอยู่ที่ Server Client จึงข้ามกฎไม่ได้ (3) รองรับผู้ใช้หลายคนพร้อมกัน</p></div>
+
+<!-- ============================================================ -->
+<h2 class="part">3. สรุปความรู้ทั้งหมด</h2>
+
+<h3>3.1 สถาปัตยกรรม 3-Tier</h3>
+<pre>WinForms Client ──HTTP/JSON──▶ REST API (:5080) ──EF Core/SQL──▶ PostgreSQL
+  Presentation                   Domain (Application)              Data</pre>
+<table>
+  <tr><th style="width:30%">Tier</th><th>ในโปรเจกต์</th></tr>
+  <tr><td>Presentation (Client Tier)</td><td><code>GameStore.Client</code> (WinForms)</td></tr>
+  <tr><td>Application / Domain (Server Tier)</td><td><code>GameStore.Api</code> (ASP.NET Core 10)</td></tr>
+  <tr><td>Data (Database Tier)</td><td>PostgreSQL 18, 11 ตาราง</td></tr>
+</table>
+<ul>
+  <li><b>Tier กับ Layer:</b> Tier แยกกันรันได้จริงและอยู่คนละเครื่องได้ (physical) ส่วน Layer คือการแบ่งโค้ดเป็นชั้น (logical) Domain Layer กับ Data Access Layer อยู่ใน Server Tier เดียวกัน</li>
+  <li><b>ทำไมต้องมี Server:</b> (1) ความปลอดภัย รหัส DB ไม่อยู่ใน Client (2) กฎธุรกิจข้ามไม่ได้ (3) แก้ที่เดียวจบ ไม่ต้องแจก Client ใหม่ (4) รองรับ Client หลายแบบ เช่น เว็บหรือมือถือในอนาคต (5) ทำ transaction ได้</li>
+  <li><b>Port:</b> 5080 คือ API (เราเลือกเอง) 5432 คือ port มาตรฐานของ PostgreSQL <code>localhost</code> = "เครื่องนี้เอง" ถ้าแยกเครื่องแค่เปลี่ยนเป็น IP ของ Server เปรียบได้ว่า IP คือที่อยู่บ้าน ส่วน port คือเลขห้อง</li>
+</ul>
+
+<h3>3.2 REST API</h3>
+<ul>
+  <li><b>REST API ใช้เชื่อม Client ↔ Server เท่านั้น</b> ส่วน Server ↔ DB ใช้ EF Core (ORM) แปลง LINQ เป็น SQL แล้วส่งผ่าน Npgsql</li>
+  <li><b>API</b> = ช่องทางที่ Server เปิดให้เรียก เหมือนเมนูร้านอาหาร สั่งได้เฉพาะของในเมนู เข้าครัวเองไม่ได้</li>
+  <li><b>หลัก REST:</b> URL เป็นคำนาม (<code>/users/2/cart</code>), HTTP method บอกการกระทำ, ข้อมูลเป็น JSON, ผลลัพธ์บอกด้วย status code, เป็น <b>Stateless</b> (ทุก request ระบุข้อมูลครบในตัว Server ไม่จำ session)</li>
+  <li>base URL คือ <code>/api/v1</code> มีทั้งหมด <b>24 endpoints: GET 13 · POST 7 · PUT 2 · DELETE 2</b></li>
+  <li><b>Custom method</b> เช่น <code>users:login</code> และ <code>library/{id}:play</code> ใช้กับการกระทำที่ไม่ใช่ CRUD และส่งด้วย POST เสมอ</li>
+  <li><b>ส่งข้อมูลได้ 3 ที่:</b> path (<code>/users/2</code>) · query string (<code>?search=star</code>) · body (JSON หรือไฟล์)</li>
+  <li><b>Request</b> = method + URL + header + body ส่วน <b>Response</b> = status code + header + body</li>
+</ul>
+<table>
+  <tr><th style="width:12%">Method</th><th>ใช้ทำ</th><th style="width:22%">ส่งซ้ำ 2 ครั้ง</th><th style="width:12%">สำเร็จ</th></tr>
+  <tr><td><span class="m GET">GET</span></td><td>อ่าน</td><td>ผลเหมือนเดิม (idempotent)</td><td>200</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td>สร้าง หรือสั่งให้ทำ (สมัคร, login, ใส่ตะกร้า, ซื้อ, คืนเงิน)</td><td><b>เกิดซ้ำ</b> (ไม่ idempotent)</td><td>201 / 200</td></tr>
+  <tr><td><span class="m PUT">PUT</span></td><td>แทนที่ทั้งก้อน (แก้เกม, อัปโหลดรูปปก)</td><td>ผลเหมือนเดิม</td><td>200 / 204</td></tr>
+  <tr><td><span class="m DELETE">DELETE</span></td><td>ลบ (เอาเกมออกจากตะกร้า, ลบรูปปก)</td><td>ผลเหมือนเดิม</td><td>204</td></tr>
+</table>
+<p><b>POST ส่งซ้ำแล้วระบบกันไว้ยังไง:</b> กดชำระเงิน 2 ครั้ง ครั้งที่ 2 ได้ 409 เพราะมีเกมแล้ว และไม่ถูกตัดเงินซ้ำ (เคยทดสอบยิงพร้อมกัน 3 ครั้ง สำเร็จ 1 ครั้ง ได้ 409 อีก 2 ครั้ง เพราะมี UNIQUE (user_id, game_id) ใน library_items)</p>
+
+<p><b>Status codes</b> (error ทุกตัวตอบเป็น <b>Problem Details, RFC 9457</b> โดย Domain โยน <code>DomainException</code> แล้ว <code>DomainExceptionHandler</code> แปลงเป็น status code)</p>
+<table>
+  <tr><th style="width:18%">Code</th><th>ความหมายในระบบ</th><th style="width:18%">Code</th><th>ความหมายในระบบ</th></tr>
+  <tr><td>200 OK</td><td>อ่าน / login / เล่นเกม สำเร็จ</td><td>402</td><td>ธนาคารปฏิเสธ (เงินไม่พอ / ไม่พบบัญชี)</td></tr>
+  <tr><td>201 Created</td><td>สร้างสำเร็จ + header Location</td><td>403</td><td>Customer พยายามสร้างหรือแก้เกม</td></tr>
+  <tr><td>204 No Content</td><td>ลบ / อัปโหลดรูปสำเร็จ</td><td>404</td><td>ไม่พบ user / เกม / รูป</td></tr>
+  <tr><td>304 Not Modified</td><td>รูปปกไม่เปลี่ยน ไม่ต้องส่งซ้ำ</td><td>409</td><td>มีเกมแล้ว, ชื่อซ้ำ, เลยกำหนดคืนเงิน</td></tr>
+  <tr><td>400</td><td>ข้อมูลผิด เช่น ตะกร้าว่าง, ราคา ≤ 0</td><td>413</td><td>body ใหญ่เกิน 5 MB</td></tr>
+  <tr><td>401</td><td>username หรือรหัสผ่านผิด</td><td>502</td><td>ระบบธนาคาร (ภายนอก) ล้มเหลว</td></tr>
+</table>
+
+<h3>3.3 Database / ER Diagram</h3>
+<table>
+  <tr><th style="width:16%">สีหัวตาราง</th><th style="width:30%">กลุ่ม</th><th>ตาราง</th></tr>
+  <tr><td>น้ำเงิน</td><td>ตารางหลักของร้าน</td><td>users, games, genres, game_genres, cart_items, orders, order_items, library_items, refunds</td></tr>
+  <tr><td>เขียว</td><td>ส่วนที่เพิ่มให้ Developer</td><td>game_images และเส้นจาก <code>games.developer_user_id</code> ไป <code>users</code></td></tr>
+  <tr><td>เทา</td><td>ธนาคารจำลอง (ระบบภายนอก)</td><td>bank_accounts</td></tr>
+</table>
+<ul>
+  <li><b>ป้ายหน้าคอลัมน์:</b> PK สีเหลือง = Primary Key, FK สีเขียว = Foreign Key, UQ สีม่วง = Unique</li>
+  <li><b>game_images ต่อกับ games แบบ 1 ต่อ 0..1</b> (1 เกมมีรูปปก 0 หรือ 1 รูป) <code>game_id</code> เป็นทั้ง PK และ FK จึงบังคับได้ใน DB ว่ามีรูปไม่เกิน 1 รูป แยกตารางออกมาเพราะ <code>data</code> (bytea) ใหญ่ หน้าร้านจะได้ไม่ต้องดึงรูปทุกครั้งที่ค้นหาเกม</li>
+  <li><b>bank_accounts ไม่ต่อกับตารางไหน</b> เป็นความตั้งใจ เพราะเป็นตัวแทนธนาคารภายนอก เข้าถึงผ่าน <code>IBankGateway</code> เท่านั้น</li>
+  <li><b>EF Core แบบ DB-first:</b> ออกแบบตารางด้วย SQL ก่อน แล้ว scaffold ได้ <code>GameStoreContext</code> และ <code>Models/*.cs</code> (1 class ต่อ 1 ตาราง)</li>
+  <li><b>เงินใช้ type <code>money</code> ใน DB และ <code>decimal</code> ใน C#</b> ไม่ใช้ float เพราะ float ปัดเศษผิดได้</li>
+</ul>
+
+<h3>3.4 เงินและความปลอดภัย</h3>
+<ul>
+  <li><b>ชำระเงินทำใน 1 transaction:</b> ตรวจตะกร้า → ตัดเงิน → INSERT orders, order_items, library_items → DELETE cart_items ถ้าพังกลางทางจะ rollback ทั้งหมด และตะกร้ายังอยู่</li>
+  <li><b>ตัดเงินไม่มีทางติดลบ:</b> ใช้คำสั่งเดียว (atomic) <code>UPDATE bank_accounts SET balance = balance - total WHERE balance &gt;= total</code> ถ้าเงินไม่พอจะได้ 0 แถว แล้วระบบตอบ 402 แม้มีหลาย request พร้อมกันก็ไม่ติดลบ</li>
+  <li><b>บัญชีทดสอบ:</b> player1, player2 (Customer) และ dev1 (Developer) รหัส <code>pass1234</code> ทั้งหมด สร้างจาก <code>database/2_create_tables.sql</code></li>
+  <li><b>ไม่เก็บรหัสผ่านจริง:</b> <code>users.password_hash</code> เก็บ <b>PBKDF2-SHA256 วน 100,000 รอบ + salt</b> ตอน login ระบบ hash รหัสที่กรอกด้วย salt เดิมแล้วเทียบกัน ตรงกันได้ 200 ไม่ตรงได้ 401</li>
+  <li><b>อย่าสับสน:</b> รหัสของผู้ใช้ร้าน (pass1234) คนละเรื่องกับรหัสที่แอปใช้ต่อ DB (user <code>gamestore_app</code> ใน appsettings.json)</li>
+</ul>
+
+<h3>3.5 Refund</h3>
+<ul>
+  <li><b>กฎ (RefundPolicy):</b> ขอคืนได้ภายใน <b>14 วัน</b> และเล่น <b>ไม่ถึง 2 ชั่วโมง (120 นาที)</b> ไม่ผ่านกฎได้ 409</li>
+  <li><b>หลังคืนเงิน:</b> ลบแถวใน <code>library_items</code> (เกมหายจาก Game List), <code>order_items.is_refunded = true</code>, เพิ่มแถวใน <code>refunds</code> และเงินกลับเข้าบัญชีธนาคาร</li>
+  <li><b>ซื้อเกมเดิมใหม่ได้</b> เพราะระบบเช็กแค่ว่า "ตอนนี้" มีเกมนี้หรือยัง การซื้อรอบใหม่ได้ order ใหม่ เวลาเล่นเริ่มที่ 0 และสิทธิ์คืนเงินนับ 14 วันใหม่</li>
+</ul>
+<div class="warn"><b>⚠️ ช่องโหว่ (ยังไม่ได้แก้):</b> วนซื้อ → เล่นเกือบ 2 ชม. → คืนเงิน → ซื้อใหม่ ได้เรื่อย ๆ จึงเล่นฟรีได้ไม่จำกัด<br>
+<b>แนวตอบถ้าโดนถาม:</b> "รู้อยู่แล้วครับ ถ้าทำต่อจะจำกัดให้ขอคืนเงินเกมเดิมได้ครั้งเดียวต่อผู้ใช้ โดยเช็กจากตาราง refunds ซึ่งเก็บประวัติไว้แล้ว ไม่ต้องเพิ่มตาราง" (ใน slide จึงเขียนว่า "คืนได้ครั้งเดียวต่อ order_item" ไม่ใช่ "ต่อเกม")</div>
+
+<h3>3.6 รูปปก (เก็บใน DB เป็น bytea แล้วแสดงในแอปได้ยังไง)</h3>
+<pre>PostgreSQL (bytea) → API ส่งเป็นไฟล์รูป (image/png) → Client ได้ byte[] → Image → วาดลงการ์ด</pre>
+<ul>
+  <li><b>API:</b> <code>CatalogService</code> ดึง <code>byte[]</code> จาก DB (EF Core แปลง bytea เป็น byte[] ให้เอง) แล้ว <code>CatalogController</code> ใช้ <code>return File(data, contentType, ...)</code> ทำให้ <code>GET /games/{id}/image</code> ได้ไฟล์รูป ไม่ใช่ JSON และใช้ <code>Last-Modified</code> เพื่อตอบ 304</li>
+  <li><b>Client:</b> <code>GameImageCache</code> แปลงด้วย <code>MemoryStream</code> → <code>Image.FromStream</code> → <code>new Bitmap</code> และ cache ไว้ด้วย key <code>gameId:เวลาอัปโหลด</code> ถ้า Developer เปลี่ยนรูป เวลาเปลี่ยน รูปใหม่จึงถูกโหลดเอง</li>
+  <li><b>วาด:</b> <code>CoverPainter</code> ย่อหรือขยายรูปให้เต็มกรอบโดยรักษาสัดส่วน ถ้าไม่มีรูปจะวาดปกจากชื่อเกมแทน แอปจึงไม่พัง</li>
+  <li><b>ทำไมรายการเกมไม่ส่งรูปมาด้วย:</b> ถ้ายัดรูปลง JSON ต้องแปลงเป็น base64 ซึ่งใหญ่ขึ้นราว 33% และหน้าร้านจะช้า จึงส่งแค่ <code>imageUpdatedAt</code> แล้วค่อยโหลดรูปทีหลัง</li>
+  <li><b>อัปโหลด:</b> <code>PUT .../image</code> แบบ multipart แล้ว <code>ImageRules</code> ตรวจ magic bytes ว่าเป็น PNG/JPG จริง และไม่เกิน 2 MB</li>
+  <li><b>ทำไมเก็บรูปใน DB:</b> ข้อดีคือ backup ครั้งเดียวได้รูปด้วย และอยู่ใน transaction เดียวกับข้อมูลเกม ข้อเสียคือ DB ใหญ่ขึ้นจึงจำกัด 2 MB ระบบใหญ่อย่าง Steam ใช้ object storage หรือ CDN</li>
+</ul>
+
+<h3>3.7 โค้ด: ไฟล์ไหนทำอะไร</h3>
+<table>
+  <tr><th style="width:16%">ส่วน</th><th>ไฟล์สำคัญ</th></tr>
+  <tr><td><b>Client</b></td><td><code>Forms/*</code> หน้าจอทั้งหมด (<code>.Designer.cs</code> = ตำแหน่ง ขนาด ข้อความของปุ่ม, <code>.cs</code> = กดแล้วทำอะไร)<br>
+    <code>Services/StoreApi.cs</code> รวมทุกคำสั่งที่ยิงไป API · <code>RestUtil.cs</code> ส่ง HTTP จริง (HttpClient, timeout 10 วินาที) · <code>ApiException.cs</code> แปลง error เป็นข้อความ · <code>Session.cs</code> จำว่าใคร login อยู่ · <code>MyConfig.cs</code> + <code>appsettings.json</code> อ่าน BaseUri ของ API<br>
+    <code>UI/GameCard.cs</code> การ์ดเกม (สร้างด้วยโค้ด) · <code>UI/CoverPainter.cs</code> · <code>UI/GameImageCache.cs</code> · <code>UI/Theme.cs</code> สีและฟอนต์</td></tr>
+  <tr><td><b>Contracts</b></td><td><code>Dtos.cs</code> รูปแบบข้อมูล (DTO) ที่ Client กับ Server ใช้ร่วมกัน ทำให้ทั้งสองฝั่งเข้าใจ JSON ตรงกัน</td></tr>
+  <tr><td><b>API</b></td><td><code>Program.cs</code> ตั้งค่า server อ่าน connection string และผูก DB ด้วย <code>UseNpgsql</code><br>
+    <code>Controllers/*</code> รับ request ตาม URL แล้วส่งต่อ ไม่มี logic ของตัวเอง<br>
+    <code>Domain/Services/*</code> กฎธุรกิจ (PurchaseService, RefundService, CartService, CatalogService, LibraryService, AccountService, DeveloperGameService)<br>
+    <code>Domain/Rules/*</code> RefundPolicy, PasswordHasher, ImageRules (pure function ทดสอบแยกได้)<br>
+    <code>DomainExceptionHandler</code> แปลง error เป็น status code · <code>GameStore.Api.http</code> ไฟล์ยิง API ทดสอบ</td></tr>
+  <tr><td><b>DataAccess</b></td><td><code>GameStoreContext.cs</code> ตัวแทน DB · <code>Models/*.cs</code> 1 class ต่อ 1 ตาราง · <code>Gateways/IBankGateway</code> + <code>SimulatedBankGateway</code> ธนาคารจำลอง</td></tr>
+  <tr><td><b>Tests</b></td><td>unit test 19 ตัว (กฎคืนเงิน, hash รหัสผ่าน, ตรวจรูป)</td></tr>
+  <tr><td><b>database</b></td><td><code>2_create_tables.sql</code> สร้างตารางและข้อมูลทดสอบ · <code>gamestore.dbml</code> ต้นฉบับ ER Diagram</td></tr>
+</table>
+<div class="two">
+<div>
+<p><b>ไฟล์ที่เชื่อม Client → Server</b></p>
+<pre>Client/appsettings.json  (BaseUri)
+  → MyConfig.cs  → RestUtil.cs  → StoreApi.cs</pre>
+</div>
+<div>
+<p><b>ไฟล์ที่เชื่อม Server → DB</b></p>
+<pre>Api/appsettings.json  (ConnectionStrings)
+  → Program.cs (UseNpgsql) → GameStoreContext</pre>
+</div>
+</div>
+<p><b>ลำดับตอน login:</b> <code>LoginForm.cs</code> → <code>StoreApi.LoginAsync</code> (POST <code>users:login</code>) → <code>UsersController.Login</code> → <code>AccountService.LoginAsync</code> → <code>PasswordHasher.Verify</code> → 200 หรือ 401</p>
+<p><b>อยากย้ายปุ่ม:</b> เปิดหน้า Designer (<code>Shift+F7</code>) แล้วลาก หรือแก้ตัวเลขใน <code>.Designer.cs</code> เช่น <code>btnNavCart.Location = new Point(335, 14);</code></p>
+
+<!-- ============================================================ -->
+<h2 class="part">4. URL ของ REST API ครบ 24 ตัว</h2>
+<p>ทุก URL ขึ้นต้นด้วย <code>http://localhost:5080</code> ตัวอย่างใช้ข้อมูลทดสอบ: player1 = userId 1, player2 = 2, dev1 = 3 และเกม id 1–12 (เลข id จริงเช็กได้จากคำตอบของ login)<br>
+<b>GET</b> วางใน browser ได้เลย ส่วน <b>POST / PUT / DELETE</b> ใช้ไฟล์ <code>GameStore.Api.http</code> ใน Visual Studio · ดู API ทั้งหมดที่ <code>/openapi/v1.json</code></p>
+
+<h3>ร้านค้า (ไม่ต้อง login)</h3>
+<table class="keep">
+  <tr><th style="width:11%">Method</th><th style="width:42%">URL ตัวอย่าง</th><th>ได้อะไร</th></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/genres</td><td>แนวเกมทั้งหมด</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/games</td><td>เกมที่วางขายทั้งหมด</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/games?search=star</td><td>ค้นหาจากชื่อ (endpoint เดียวกับข้างบน แค่มี query string)</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/games?genreId=1</td><td>กรองตามแนวเกม (1 = Action) ใช้คู่กับ search ได้</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/games/3</td><td>รายละเอียดเกม id 3</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/games/3/image</td><td><b>รูปปกเกม id 3</b> (เป็นไฟล์รูป ถ้าไม่มีรูปได้ 404)</td></tr>
+</table>
+
+<h3>ผู้ใช้</h3>
+<table class="keep">
+  <tr><th style="width:11%">Method</th><th style="width:28%">URL ตัวอย่าง</th><th style="width:40%">Body</th><th style="width:21%">ได้อะไร</th></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users</td><td><code>{"username","password","displayName","email","role":0}</code></td><td>สมัครสมาชิก → 201</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users:login</td><td><code>{"username":"player1","password":"pass1234"}</code></td><td>login → 200 / 401</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1</td><td>–</td><td>ข้อมูล user 1</td></tr>
+</table>
+
+<h3>ตะกร้า</h3>
+<table class="keep">
+  <tr><th style="width:11%">Method</th><th style="width:36%">URL ตัวอย่าง</th><th style="width:20%">Body</th><th>ได้อะไร</th></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/cart</td><td>–</td><td>ตะกร้า + ยอดรวม</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users/1/cart/items</td><td><code>{"gameId":3}</code></td><td>ใส่เกม 3 ลงตะกร้า → 201</td></tr>
+  <tr><td><span class="m DELETE">DELETE</span></td><td class="url">/api/v1/users/1/cart/items/3</td><td>–</td><td>เอาเกม 3 ออก → 204</td></tr>
+</table>
+
+<h3>ซื้อ / ประวัติ / Game List / คืนเงิน</h3>
+<table class="keep">
+  <tr><th style="width:11%">Method</th><th style="width:36%">URL ตัวอย่าง</th><th style="width:26%">Body</th><th>ได้อะไร</th></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users/1/orders</td><td><code>{"bankAccountNo":"111-1-11111-1"}</code></td><td>ชำระเงิน → 201 / 402</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/orders</td><td>–</td><td>ประวัติการซื้อ</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/orders/1</td><td>–</td><td>คำสั่งซื้อ id 1</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/library</td><td>–</td><td>Game List + เวลาเล่น + สิทธิ์คืนเงิน</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users/1/library/3:play</td><td>–</td><td>เล่นเกม 3 (+30 นาที)</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/users/1/refunds</td><td><code>{"orderItemId":1,"reason":"..."}</code></td><td>ขอคืนเงิน → 201 / 409</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/refunds</td><td>–</td><td>ประวัติคืนเงิน</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/users/1/refunds/1</td><td>–</td><td>รายการคืนเงิน id 1</td></tr>
+</table>
+
+<h3>นักพัฒนาเกม (เฉพาะ dev1 = id 3 ถ้า Customer เรียกจะได้ 403)</h3>
+<table class="keep">
+  <tr><th style="width:11%">Method</th><th style="width:40%">URL ตัวอย่าง</th><th style="width:24%">Body</th><th>ได้อะไร</th></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/developers/3/games</td><td>–</td><td>เกมของฉัน + ยอดขาย + รายได้</td></tr>
+  <tr><td><span class="m GET">GET</span></td><td class="url">/api/v1/developers/3/games/5</td><td>–</td><td>เกม 5 ของฉัน</td></tr>
+  <tr><td><span class="m POST">POST</span></td><td class="url">/api/v1/developers/3/games</td><td><code>{"title","description","price", "releaseDate","isActive","genreIds"}</code></td><td>สร้างเกม → 201</td></tr>
+  <tr><td><span class="m PUT">PUT</span></td><td class="url">/api/v1/developers/3/games/5</td><td>เหมือน POST</td><td>แก้ไขเกม → 200</td></tr>
+  <tr><td><span class="m PUT">PUT</span></td><td class="url">/api/v1/developers/3/games/5/image</td><td>ไฟล์รูป (multipart ช่อง <code>file</code>)</td><td>อัปโหลดรูปปก → 204</td></tr>
+  <tr><td><span class="m DELETE">DELETE</span></td><td class="url">/api/v1/developers/3/games/5/image</td><td>–</td><td>ลบรูปปก → 204</td></tr>
+</table>
+<p><b>รวม:</b> GET 13 · POST 7 · PUT 2 · DELETE 2 = 24 endpoints</p>
+
+<!-- ============================================================ -->
+<h2 class="part">5. สิ่งที่ควรรู้เพิ่ม</h2>
+
+<h3>5.1 การตัดสินใจทางสถาปัตยกรรม (อาจโดนถามว่า "ทำไมเลือกแบบนี้")</h3>
+<table>
+  <tr><th style="width:26%">ตัวเลือก</th><th style="width:20%">เลือก</th><th>เหตุผลสั้น ๆ</th></tr>
+  <tr><td>2-Tier vs 3-Tier</td><td><b>3-Tier</b></td><td>มีเงินเกี่ยวข้องและมีผู้ใช้หลายคน connection string และกฎต้องอยู่ที่ Server เท่านั้น</td></tr>
+  <tr><td>Monolith vs Microservice</td><td><b>Monolith</b></td><td>งานเล็กทีมเล็ก และการซื้อต้องทำใน transaction เดียว ข้างในยังแบ่ง layer ชัด (modular monolith)</td></tr>
+  <tr><td>Client-Server vs Peer-to-Peer</td><td><b>Client-Server</b></td><td>ต้องมีแหล่งความจริงเดียว ป้องกันการโกงราคาหรือแก้ Game List เอง</td></tr>
+  <tr><td>Connection-Oriented vs Connectionless</td><td><b>Connection-Oriented</b> (HTTP บน TCP)</td><td>การจ่ายเงินต้องเชื่อถือได้ ข้อมูลไม่หาย ไม่สลับลำดับ (UDP ไม่รับประกัน)</td></tr>
+  <tr><td>Synchronous vs Asynchronous</td><td><b>Synchronous</b> (request/response)</td><td>ลูกค้าต้องรู้ผลการชำระเงินทันที</td></tr>
+  <tr><td>Stateful vs Stateless</td><td><b>Stateless</b></td><td>Server ไม่จำ session ทุก request ระบุข้อมูลครบในตัว จึงขยายเป็นหลาย Server ได้</td></tr>
+  <tr><td>REST vs SOAP</td><td><b>REST</b></td><td>JSON กระชับ overhead น้อย ใช้ HTTP method และ status code สื่อความหมายได้เลย</td></tr>
+  <tr><td>Data Access Pattern</td><td><b>Data Mapper (ORM: EF Core)</b> + <b>Gateway</b></td><td>Model ไม่มีโค้ดเรียก DB จึงไม่ปนกับ business logic และ Gateway ซ่อนรายละเอียดธนาคารไว้ เปลี่ยนเป็นธนาคารจริงได้ง่าย</td></tr>
+</table>
+
+<h3>5.2 ตัวเลขที่ควรจำ</h3>
+<table>
+  <tr><th>เรื่อง</th><th>ตัวเลข</th><th>เรื่อง</th><th>ตัวเลข</th></tr>
+  <tr><td>Use Cases</td><td>16 (UC0–UC15)</td><td>ตารางใน DB</td><td>11</td></tr>
+  <tr><td>REST endpoints</td><td>24 (GET 13 / POST 7 / PUT 2 / DELETE 2)</td><td>Unit tests</td><td>19 ตัว ผ่านทั้งหมด</td></tr>
+  <tr><td>กฎคืนเงิน</td><td>14 วัน / เล่น &lt; 120 นาที</td><td>รูปปก</td><td>PNG/JPG ≤ 2 MB, 1 เกม 0..1 รูป</td></tr>
+  <tr><td>Hash รหัสผ่าน</td><td>PBKDF2-SHA256 100,000 รอบ</td><td>body สูงสุด</td><td>5 MB (เกินได้ 413)</td></tr>
+  <tr><td>Port API / DB</td><td>5080 / 5432</td><td>เล่นเกม 1 ครั้ง</td><td>+30 นาที</td></tr>
+  <tr><td>Business rules</td><td>14 ข้อ</td><td>Tech stack</td><td>.NET 10, ASP.NET Core 10, EF Core 10, PostgreSQL 18</td></tr>
+</table>
+
+<h3>5.3 ข้อจำกัดที่ควรพูดเองก่อนโดนถาม</h3>
+<ul>
+  <li><b>ยังไม่มี token ยืนยันตัวตน</b> (เช่น JWT) ส่ง userId ใน URL ใครรู้ userId ก็เรียก API แทนคนอื่นได้ ถ้าทำต่อจะใช้ JWT</li>
+  <li><b>ใช้ HTTP ไม่ใช่ HTTPS</b> ข้อมูลรวมถึงรหัสผ่านตอน login ไม่ได้เข้ารหัสระหว่างทาง (ยอมรับได้เพราะรันในเครื่องเดียว)</li>
+  <li><b>รหัสผ่าน DB เขียนในไฟล์ config ตรง ๆ</b> ระบบจริงควรเก็บใน environment variable หรือ secret store</li>
+  <li><b>ช่องโหว่ซื้อ-คืน-ซื้อใหม่</b> (ดูข้อ 3.5)</li>
+  <li><b>ธนาคารเป็นแบบจำลอง</b> อยู่ใน DB เดียวกัน ถ้าเป็นธนาคารจริงต้องทำ compensating refund (ดูข้อ 2)</li>
+</ul>
+
+<h3>5.4 คำถามทั่วไปที่มักโดนถาม</h3>
+<div class="qa"><p class="q">Q: ถ้า Server ล่มระหว่างใช้งาน Client จะเป็นยังไง</p>
+<p class="a"><code>RestUtil</code> ดัก exception แล้วแสดงข้อความ "เชื่อมต่อ server ไม่ได้" แทนการค้าง (timeout 10 วินาที) เมื่อ Server กลับมาก็ใช้งานต่อได้ทันที</p></div>
+<div class="qa"><p class="q">Q: ถ้าคน 2 คนซื้อพร้อมกันด้วยบัญชีธนาคารเดียวกันที่เงินพอแค่ครั้งเดียว</p>
+<p class="a">คำสั่ง UPDATE ที่มีเงื่อนไข <code>WHERE balance &gt;= total</code> เป็น atomic คนแรกตัดเงินได้ ส่วนคนที่สองได้ 0 แถว ระบบตอบ 402 ยอดเงินจึงไม่ติดลบ</p></div>
+<div class="qa"><p class="q">Q: Controller กับ Service ต่างกันยังไง</p>
+<p class="a">Controller รู้จัก HTTP (URL, status code) แต่ไม่มี logic ส่วน Service เก็บกฎธุรกิจและไม่รู้จัก HTTP เลย แค่โยน DomainException แล้ว handler แปลงเป็น status code ให้ ทำให้ทดสอบกฎได้โดยไม่ต้องเปิด Server</p></div>
+<div class="qa"><p class="q">Q: DTO / Contracts มีไว้ทำไม</p>
+<p class="a">เป็นรูปแบบข้อมูลที่ส่งไปมาระหว่าง Client กับ Server ทั้งสองฝั่งอ้างอิงโปรเจกต์เดียวกัน จึงเข้าใจ JSON ตรงกัน และไม่ต้องส่ง Model ของ DB (เช่น password_hash) ออกไปให้ Client</p></div>
+
+</body>
+</html>
